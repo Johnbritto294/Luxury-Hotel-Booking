@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly — Ultra Luxury Hotel & Oceanfront Resort</title>
+<link rel="icon" type="image/webp" href="logo_matching_light.webp">
+<meta name="description" content="Stackly is a world-renowned quiet luxury resort featuring oceanfront villas, Michelin dining, Serene Spa hydrotherapy, and private yacht charters.">
+
+<!-- Bootstrap 5.3.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary-navy:#0B132B;
+  --navy-light:#1C2541;
+  --navy-dark:#070B19;
+  --accent-gold:#D4AF6A;
+  --gold-light:#E5C378;
+  --bg-ivory:#FAF8F5;
+  --bg-white:#FFFFFF;
+  --text-dark:#0F172A;
+  --text-muted:#475569;
+  --line: rgba(212,175,106,0.35);
+  --shadow-light: 0 15px 40px rgba(11,19,43,0.08);
+  --shadow-dark: 0 25px 60px -15px rgba(11,19,43,0.45);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-ivory);
+  color:var(--text-dark);
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent-gold);color:var(--primary-navy);}
+
+h1,h2,h3,h4,h5,.display-font{
+  font-family:'Bodoni Moda',serif;
+  color:var(--primary-navy);
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+.script{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+}
+.eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--accent-gold);
+  font-size:1.05rem;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:40px;height:1px;
+  background:var(--accent-gold);
+  display:inline-block;
+}
+.text-gold{color:var(--accent-gold)!important;}
+.text-navy{color:var(--primary-navy)!important;}
+.bg-navy{background:var(--primary-navy)!important;color:var(--bg-ivory)!important;}
+.bg-navy h1,.bg-navy h2,.bg-navy h3,.bg-navy h4,.bg-navy h5{color:var(--bg-ivory)!important;}
+.bg-white-card{background:var(--bg-white)!important;}
+
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.section-pad{padding:130px 0;}
+@media(max-width:768px){.section-pad{padding:75px 0;}}
+
+/* BUTTONS */
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--accent-gold));
+  color:var(--primary-navy);
+  border:none;
+  padding:15px 36px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:3px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .4s cubic-bezier(.19,1,.22,1), box-shadow .4s ease;
+  display:inline-block;
+  z-index:1;
+}
+.btn-gold::before{
+  content:"";
+  position:absolute;
+  top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:left .6s ease;
+}
+.btn-gold:hover::before{left:100%;}
+.btn-gold:hover{transform:translateY(-4px);box-shadow:0 18px 35px -10px rgba(201,162,39,0.6);color:var(--primary-navy);}
+
+.btn-outline-navy{
+  border:1px solid var(--primary-navy);
+  color:var(--primary-navy);
+  padding:14px 34px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:3px;
+  background:transparent;
+  transition:all .4s ease;
+  display:inline-block;
+}
+.btn-outline-navy:hover{background:var(--primary-navy);color:var(--bg-ivory);transform:translateY(-3px);}
+
+.btn-outline-ivory{
+  border:1px solid rgba(248,246,241,0.5);
+  color:var(--bg-ivory);
+  padding:14px 34px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:3px;
+  background:transparent;
+  transition:all .4s ease;
+  display:inline-block;
+}
+.btn-outline-ivory:hover{background:var(--bg-ivory);color:var(--primary-navy);transform:translateY(-3px);}
+
+/* NAVBAR */
+.navbar-stackly{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:8px 0;
+  transition:all .45s cubic-bezier(.19,1,.22,1);
+  background:var(--primary-navy);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.navbar-stackly.scrolled{
+  padding:6px 0;
+  background:var(--primary-navy);
+  backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(15,61,53,0.3);
+  border-bottom:1px solid var(--line);
+}
+.brand-logo-img{
+  height:50px !important;
+  width:auto !important;
+  max-width:200px !important;
+  object-fit:contain;
+  display:block;
+}
+.navbar-stackly.scrolled .brand-logo-img{
+  height:50px !important;
+}
+/* FOOTER LOGO MATCHING HEADER LOGO SIZE */
+.footer-logo-img {
+  height: 50px !important;
+  width: auto !important;
+  max-width: 200px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+  margin-bottom: 20px !important;
+}
+
+/* DESKTOP NAV LINKS & LOGIN BUTTON VISIBILITY FIX */
+.nav-link-stackly,
+.navbar-stackly .nav-link {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  color: var(--bg-ivory) !important;
+  margin: 0 14px !important;
+  padding: 8px 0 !important;
+  position: relative !important;
+  transition: color 0.3s ease !important;
+  display: inline-block !important;
+}
+.nav-link-stackly::after,
+.navbar-stackly .nav-link::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 2px !important;
+  background: var(--accent-gold) !important;
+  transition: width 0.35s ease !important;
+}
+.nav-link-stackly:hover,
+.nav-link-stackly.active,
+.navbar-stackly .nav-link:hover,
+.navbar-stackly .nav-link.active {
+  color: var(--accent-gold) !important;
+}
+.nav-link-stackly:hover::after,
+.nav-link-stackly.active::after,
+.navbar-stackly .nav-link:hover::after,
+.navbar-stackly .nav-link.active::after {
+  width: 100% !important;
+}
+.nav-login-btn,
+.navbar-stackly .nav-login-btn {
+  border: 1px solid var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+  padding: 9px 24px !important;
+  border-radius: 4px !important;
+  margin-left: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  background: transparent !important;
+  transition: all 0.35s ease !important;
+}
+.nav-login-btn:hover,
+.navbar-stackly .nav-login-btn:hover {
+  background: var(--accent-gold) !important;
+  color: var(--primary-navy) !important;
+  box-shadow: 0 4px 15px rgba(212,175,106,0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+@media (max-width: 991.98px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+  .navbar-stackly,
+  .navbar-stackly.scrolled,
+  header.navbar-stackly,
+  header.navbar-stackly.scrolled,
+  nav.navbar-stackly,
+  nav.navbar-stackly.scrolled {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1050 !important;
+    background: rgba(11, 19, 43, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    padding: 0 16px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    box-shadow: 0 6px 20px rgba(11,19,43,0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .navbar-stackly .container,
+  .navbar-stackly.scrolled .container,
+  .navbar-stackly .container-fluid,
+  .navbar-stackly.scrolled .container-fluid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    min-height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .hero { margin-top: 0 !important; }
+  .navbar-brand,
+  .navbar-stackly.scrolled .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100% !important;
+    max-height: 64px !important;
+    line-height: 1 !important;
+    overflow: visible !important;
+    align-self: center !important;
+  }
+  .brand-logo-img,
+  .navbar-stackly .brand-logo-img,
+  .navbar-stackly.scrolled .brand-logo-img,
+  a.navbar-brand img,
+  a.navbar-brand img.brand-logo-img {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    width: auto !important;
+    max-width: 140px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    align-self: center !important;
+    transform: none !important;
+  }
+    .footer-logo-img {
+    height: 32px !important;
+    width: auto !important;
+    max-width: 140px !important;
+    margin-bottom: 16px !important;
+  }
+  .navbar-toggler {
+    padding: 6px 10px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 38px !important;
+    width: 42px !important;
+    border: 1px solid var(--accent-gold) !important;
+    border-radius: 4px !important;
+    background: rgba(212, 175, 106, 0.15) !important;
+    color: var(--accent-gold) !important;
+    font-size: 1.25rem !important;
+    transition: all 0.3s ease !important;
+    outline: none !important;
+    align-self: center !important;
+  }
+  .navbar-toggler:hover,
+  .navbar-toggler:focus {
+    background: var(--accent-gold) !important;
+    color: var(--primary-navy) !important;
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 4px 12px rgba(212, 175, 106, 0.4) !important;
+  }
+  .navbar-toggler i,
+  .navbar-toggler .fa-bars {
+    color: inherit !important;
+    font-size: 1.25rem !important;
+  }
+  .navbar-toggler i,
+  .navbar-toggler .fa-bars {
+    color: inherit !important;
+    font-size: 1.25rem !important;
+  }
+  .navbar-collapse {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: var(--primary-navy) !important;
+    z-index: 99999 !important;
+    padding: 30px 24px 60px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    transition: transform 0.45s cubic-bezier(.19,1,.22,1), opacity 0.4s ease, visibility 0.4s ease !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+  .navbar-collapse.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    touch-action: auto !important;
+  }
+  .mobile-menu-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-menu-logo {
+    height: 48px;
+    width: auto;
+  }
+  .mobile-menu-close-btn {
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .navbar-nav {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 24px !important;
+  }
+  .nav-link-stackly {
+    font-size: 1.25rem !important;
+    padding: 15px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(212,175,106,0.25);
+    display: block;
+    width: 100%;
+    color: var(--bg-ivory) !important;
+  }
+  .nav-link-stackly:hover, .nav-link-stackly.active {
+    color: var(--accent-gold) !important;
+  }
+  .nav-login-btn {
+    margin: 20px 0 0 0 !important;
+    width: 100%;
+    text-align: center;
+    padding: 14px 0 !important;
+    font-size: 1rem !important;
+    border-radius: 4px !important;
+  }
+}
+
+/* HERO SECTION */
+.hero{
+  min-height:92vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding-bottom:140px;
+}
+.hero-slider-bg{
+  position:absolute;inset:0;
+  z-index:1;
+}
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1.2s ease-in-out, transform 6s ease-out;
+  transform:scale(1.05);
+}
+.hero-slide.active{
+  opacity:1;
+  transform:scale(1);
+}
+.hero-dots{
+  position:absolute;
+  bottom:160px;
+  right:6%;
+  z-index:10;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.hero-dot{
+  background:rgba(248,246,241,0.3);
+  border:1px solid rgba(212,175,106,0.6);
+  width:14px;height:14px;border-radius:50%;
+  padding:0;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  transition:all .3s ease;
+}
+.hero-dot:hover, .hero-dot.active{
+  background:var(--accent-gold);
+  border-color:var(--accent-gold);
+  box-shadow:0 0 15px rgba(212,175,106,0.8);
+  transform:scale(1.25);
+}
+@media(max-width:768px){
+  .hero-dots{
+    bottom:130px;
+    right:50%;
+    transform:translateX(50%);
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.15) 100%),
+             linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 60%, rgba(0,0,0,0.55) 100%);
+  z-index:2;
+}
+.hero-content{position:relative;z-index:3;padding-top:120px;}
+.hero-content .eyebrow{
+  color:#f2d494;
+  font-size:1.15rem;
+  font-weight:600;
+  text-shadow:0 2px 16px rgba(0,0,0,0.95), 0 1px 6px rgba(0,0,0,0.9);
+}
+.hero-content .eyebrow::before{
+  background:#f2d494;
+  box-shadow:0 1px 8px rgba(0,0,0,0.8);
+}
+.hero-title{
+  font-size:clamp(2.8rem,5.8vw,5.4rem);
+  line-height:1.05;
+  color:var(--bg-white);
+  text-shadow:0 4px 30px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.7);
+}
+.hero-sub{
+  font-size:1.08rem;
+  color:var(--bg-ivory);
+  max-width:580px;
+  line-height:1.85;
+  text-shadow:0 3px 20px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.9);
+}
+.weather-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(11,19,43,0.90);backdrop-filter:blur(14px);
+  border:1px solid var(--line);padding:7px 20px;border-radius:30px;
+  font-size:0.8rem;color:var(--accent-gold);letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:#4cd964;
+  box-shadow:0 0 10px #4cd964;animation:pulse 1.8s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* INFINITE LEFT-TO-RIGHT MOVING MARQUEE TICKER */
+.marquee-wrapper{
+  background:var(--primary-navy);
+  border-top:1px solid var(--accent-gold);
+  border-bottom:1px solid var(--accent-gold);
+  padding:20px 0;
+  margin-top:55px;
+  overflow:hidden;
+  position:relative;
+  z-index:20;
+  box-shadow:0 10px 35px rgba(11,19,43,0.35);
+}
+.marquee-track{
+  display:inline-flex;
+  gap:45px;
+  width:max-content;
+  will-change:transform;
+  animation:marqueeLeftToRight 34s linear infinite;
+}
+@keyframes marqueeLeftToRight{
+  0%{transform:translate3d(-50%,0,0);}
+  100%{transform:translate3d(0%,0,0);}
+}
+.marquee-item{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:var(--bg-ivory);
+  font-family:'Bodoni Moda',serif;
+  font-size:0.95rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.marquee-item i{
+  color:var(--accent-gold);
+  font-size:0.88rem;
+}
+
+/* ROTATING / ROUNDING ANIMATED IMAGE BADGES & SEALS */
+.rotate-avatar-wrap{
+  position:relative;
+  width:135px;
+  height:135px;
+  margin:0 auto 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rotate-dashed-ring{
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+  border:2px dashed var(--accent-gold);
+  animation:spinClockwise 18s linear infinite;
+}
+.rotate-dotted-ring{
+  position:absolute;
+  inset:-16px;
+  border-radius:50%;
+  border:1px dotted rgba(212,175,106,0.5);
+  animation:spinCounterClockwise 25s linear infinite;
+}
+.round-animated-avatar{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--accent-gold);
+  box-shadow:0 10px 25px rgba(11,19,43,0.3);
+  transition:transform .5s cubic-bezier(.19,1,.22,1);
+}
+.rotate-avatar-wrap:hover .round-animated-avatar{
+  transform:scale(1.12) rotate(8deg);
+}
+
+@keyframes spinClockwise{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+@keyframes spinCounterClockwise{
+  0%{transform:rotate(360deg);}
+  100%{transform:rotate(0deg);}
+}
+
+/* UNIQUE SIGNATURE CURATION CARDS */
+.curation-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:42px 30px 35px;
+  text-align:center;
+  position:relative;
+  transition:all .4s ease;
+  height:100%;
+  box-shadow:var(--shadow-light);
+}
+.curation-card:hover{
+  transform:translateY(-10px);
+  border-color:var(--accent-gold);
+  box-shadow:0 25px 50px -15px rgba(11,19,43,0.22);
+}
+
+/* ROTATING EMBLEM BADGE OVERLAY */
+.rotating-seal-badge{
+  position:absolute;
+  top:18px;
+  right:18px;
+  width:65px;
+  height:65px;
+  z-index:10;
+  pointer-events:none;
+}
+.rotating-seal-badge svg{
+  width:100%;
+  height:100%;
+  animation:spinClockwise 20s linear infinite;
+}
+
+/* QUICK BOOKING POD WIDGET */
+.booking-widget{
+  position:relative;z-index:15;
+  margin-top:-65px;
+  background:var(--primary-navy);
+  color:var(--bg-ivory);
+  border:1px solid var(--accent-gold);
+  border-radius:8px;
+  padding:32px 36px;
+  box-shadow:0 25px 60px -15px rgba(11,31,51,0.5), 0 0 25px rgba(201,162,39,0.2);
+  transition:all .4s cubic-bezier(.19,1,.22,1);
+}
+.booking-widget:hover{
+  transform:translateY(-5px);
+  box-shadow:0 30px 70px -15px rgba(11,31,51,0.65), 0 0 35px rgba(201,162,39,0.35);
+}
+.booking-widget label{
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-gold);
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;font-weight:700;
+}
+.booking-widget .form-control,.booking-widget .form-select{
+  background:#FFFFFF !important;
+  border:1.5px solid var(--accent-gold) !important;
+  color:#0F172A !important;
+  border-radius:4px;
+  padding:12px 14px;
+  font-size:0.88rem;
+  font-weight:600;
+}
+.booking-widget .form-control::placeholder{
+  color:#64748B !important;
+  opacity:1 !important;
+}
+.booking-widget .form-control:focus,.booking-widget .form-select:focus{
+  background:#FFFFFF !important;
+  color:#0F172A !important;
+  box-shadow:0 0 0 3px rgba(212,175,106,0.3) !important;
+  border-color:var(--accent-gold) !important;
+  outline:none !important;
+}
+
+/* NEW UNIQUE SECTION: INFINITE LEFT-TO-RIGHT MOVING IMAGE MARQUEE GALLERY */
+.moving-img-gallery-section{
+  background:var(--primary-navy);
+  padding:85px 0;
+  overflow:hidden;
+  position:relative;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.moving-img-track{
+  display:flex;
+  gap:28px;
+  width:max-content;
+  will-change:transform;
+  animation:moveImagesLeftToRight 38s linear infinite;
+}
+.moving-img-track:hover{
+  animation-play-state:paused;
+}
+@keyframes moveImagesLeftToRight{
+  0%{transform:translate3d(-50%,0,0);}
+  100%{transform:translate3d(0%,0,0);}
+}
+.moving-img-card{
+  width:360px;
+  height:250px;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+  flex-shrink:0;
+  border:1px solid var(--line);
+  box-shadow:0 15px 40px rgba(0,0,0,0.45);
+  transition:all .4s cubic-bezier(.19,1,.22,1);
+}
+.moving-img-card:hover{
+  transform:translateY(-10px) scale(1.04);
+  border-color:var(--accent-gold);
+  box-shadow:0 25px 50px rgba(212,175,106,0.35);
+}
+.moving-img-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s cubic-bezier(.19,1,.22,1);
+}
+.moving-img-card:hover img{
+  transform:scale(1.14);
+}
+.moving-img-badge{
+  position:absolute;
+  top:16px;
+  left:16px;
+  background:rgba(11,19,43,0.88);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  color:var(--accent-gold);
+  font-size:0.72rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:5px 14px;
+  border-radius:20px;
+  font-weight:700;
+  z-index:2;
+}
+.moving-img-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(11,31,51,0.95) 100%);
+  padding:22px 24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:var(--bg-white);
+  z-index:1;
+}
+.moving-img-overlay h5{
+  font-family:'Bodoni Moda',serif;
+  font-size:1.15rem;
+  color:var(--bg-white);
+  margin-bottom:4px;
+}
+.moving-img-overlay p{
+  font-size:0.82rem;
+  color:rgba(248,246,241,0.8);
+  margin-bottom:0;
+}
+
+/* CARDS WITH DEEP NAVY OR WHITE STYLING */
+.feature-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .4s ease;
+  height:100%;
+  box-shadow:var(--shadow-light);
+}
+.feature-card:hover{transform:translateY(-10px);border-color:var(--accent-gold);box-shadow:0 25px 50px -15px rgba(11,31,51,0.25);}
+.feature-card img{height:280px;width:100%;object-fit:cover;transition:transform .7s cubic-bezier(.19,1,.22,1);}
+.feature-card:hover img{transform:scale(1.08);}
+.feature-card-body{padding:30px;}
+
+/* FILTER BUTTONS ON HOMEPAGE */
+.filter-btn{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  color:var(--text-dark);
+  padding:10px 26px;
+  border-radius:30px;
+  font-size:0.82rem;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:all .3s ease;
+  margin:4px;
+  font-weight:600;
+  box-shadow:0 4px 15px rgba(11,31,51,0.04);
+}
+.filter-btn.active, .filter-btn:hover{
+  background:var(--primary-navy);
+  color:var(--accent-gold);
+  border-color:var(--primary-navy);
+}
+
+/* ROOM CARDS */
+.room-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+  position:relative;
+  height:100%;
+  box-shadow:var(--shadow-light);
+}
+.room-card:hover{transform:translateY(-10px);box-shadow:0 25px 45px -15px rgba(11,31,51,0.2);border-color:var(--accent-gold);}
+.room-card img{height:280px;width:100%;object-fit:cover;transition:transform .7s cubic-bezier(.19,1,.22,1);}
+.room-card:hover img{transform:scale(1.08);}
+.room-card-body{padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between;}
+.room-card h4{font-size:1.4rem;margin-bottom:10px;color:var(--primary-navy);}
+.room-card p{color:var(--text-muted);font-size:0.9rem;line-height:1.7;}
+.room-price{
+  position:absolute;top:20px;right:20px;
+  background:rgba(11,31,51,0.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  color:var(--accent-gold);padding:6px 16px;
+  font-family:'Bodoni Moda',serif;font-size:0.95rem;border-radius:2px;
+}
+.room-tags{display:flex;flex-wrap:wrap;gap:12px;font-size:0.78rem;color:var(--text-muted);margin-top:16px;}
+.room-tags i{color:var(--accent-gold);margin-right:4px;}
+
+/* A DAY AT STACKLY */
+.day-step{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:38px 30px;
+  position:relative;
+  transition:all .4s ease;
+  height:100%;
+  box-shadow:var(--shadow-light);
+}
+.day-step:hover{border-color:var(--accent-gold);transform:translateY(-8px);box-shadow:0 20px 40px rgba(11,31,51,0.15);}
+.day-num{
+  position:absolute;top:20px;right:24px;
+  font-family:'Bodoni Moda',serif;
+  font-size:2.4rem;
+  color:rgba(201,162,39,0.25);
+  font-weight:700;
+}
+.day-time{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--accent-gold);margin-bottom:10px;}
+
+/* GASTRONOMY CARDS */
+.dining-card{
+  position:relative;border-radius:6px;overflow:hidden;height:420px;border:1px solid var(--line);
+}
+.dining-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+.dining-card:hover img{transform:scale(1.08);}
+.dining-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,31,51,0.15) 0%,rgba(11,31,51,0.92) 100%);
+  padding:32px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--bg-ivory);
+}
+.dining-overlay h4{color:var(--bg-white)!important;}
+
+/* SPA BANNER */
+.spa-banner{
+  background:linear-gradient(180deg,rgba(11,31,51,0.85) 0%,rgba(11,31,51,0.95) 100%),
+              url('images/hotel_img_09335dc98a.webp') center/cover no-repeat;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:110px 0;
+  color:var(--bg-ivory);
+}
+.spa-banner h2{color:var(--bg-white)!important;}
+
+/* VIRTUAL TOUR PREVIEW BOX */
+.tour-preview-box{
+  position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line);height:440px;
+}
+.tour-preview-box img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.tour-preview-box:hover img{transform:scale(1.05);}
+
+/* PRESS CARD TICKER */
+.press-card{
+  background:var(--bg-white);border:1px solid var(--line);padding:36px;border-radius:6px;text-align:center;
+  transition:transform .4s ease;box-shadow:var(--shadow-light);
+}
+.press-card:hover{transform:translateY(-6px);border-color:var(--accent-gold);}
+.press-card h5{font-family:'Bodoni Moda',serif;font-size:1.3rem;color:var(--primary-navy);margin-bottom:10px;}
+
+/* REVIEWS */
+.testimonial-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  transition:transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+  box-shadow:var(--shadow-light);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.testimonial-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--accent-gold);
+  box-shadow:0 20px 40px rgba(11,19,43,0.15);
+}
+.testimonial-img-box{
+  position:relative;
+  height:200px;
+  overflow:hidden;
+}
+.testimonial-img-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 0.6s ease;
+}
+.testimonial-card:hover .testimonial-img-box img{
+  transform:scale(1.08);
+}
+.testimonial-avatar-thumb{
+  position:absolute;
+  bottom:-22px;
+  left:26px;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:2px solid var(--accent-gold);
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+  z-index:2;
+  background:var(--primary-navy);
+}
+.testimonial-avatar-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.testimonial-body{
+  padding:34px 26px 26px;
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.stars{color:var(--accent-gold);font-size:0.9rem;margin-bottom:14px;}
+
+/* NEW UNIQUE HOMEPAGE SECTIONS: CURATED JOURNEYS & STATS BAR */
+.journey-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+  transition:all .45s cubic-bezier(.19,1,.22,1);
+  box-shadow:var(--shadow-light);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.journey-card:hover{
+  transform:translateY(-10px) rotateX(2deg);
+  border-color:var(--accent-gold);
+  box-shadow:0 25px 50px rgba(11,19,43,0.22);
+}
+.journey-img-wrapper{
+  position:relative;
+  height:240px;
+  overflow:hidden;
+}
+.journey-img-wrapper img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s cubic-bezier(.19,1,.22,1);
+}
+.journey-card:hover .journey-img-wrapper img{
+  transform:scale(1.12);
+}
+.journey-badge-floating{
+  position:absolute;
+  top:16px;
+  left:16px;
+  background:rgba(11,19,43,0.88);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--accent-gold);
+  color:var(--accent-gold);
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:0.72rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:700;
+  z-index:2;
+}
+.journey-body{
+  padding:28px 24px;
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.stats-counter-section{
+  background:var(--primary-navy);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:65px 0;
+  color:var(--bg-white);
+}
+.stat-item-box{
+  text-align:center;
+  padding:30px 20px;
+  border-right:1px solid rgba(212,175,106,0.25);
+  position:relative;
+  border-radius:4px;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1), background .5s ease, box-shadow .5s ease, border-color .5s ease;
+}
+.stat-item-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(212,175,106,0.18), rgba(212,175,106,0.02) 70%);
+  opacity:0;
+  transition:opacity .5s ease;
+  pointer-events:none;
+}
+.stat-item-box::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%) scaleX(0);
+  width:64%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+  transition:transform .5s cubic-bezier(.22,.61,.36,1);
+  pointer-events:none;
+}
+.stat-item-box:last-child{
+  border-right:none;
+}
+.stat-item-box:hover{
+  transform:translateY(-10px);
+  background:linear-gradient(180deg,rgba(212,175,106,0.10),rgba(255,255,255,0.02));
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), inset 0 0 45px rgba(212,175,106,0.06);
+  border-right-color:transparent;
+}
+.stat-item-box:hover::before{opacity:1;}
+.stat-item-box:hover::after{transform:translateX(-50%) scaleX(1);}
+.stat-number-display{
+  font-family:'Bodoni Moda',serif;
+  font-size:2.8rem;
+  font-weight:700;
+  color:var(--accent-gold);
+  line-height:1;
+  margin-bottom:8px;
+  position:relative;
+  display:inline-block;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1), color .4s ease, text-shadow .4s ease;
+}
+.stat-item-box:hover .stat-number-display{
+  transform:scale(1.1);
+  color:var(--gold-light);
+  text-shadow:0 0 28px rgba(212,175,106,0.6);
+}
+.stat-label-display{
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:rgba(248,246,241,0.85);
+  font-weight:600;
+  position:relative;
+  transition:color .4s ease, letter-spacing .45s ease;
+}
+.stat-item-box:hover .stat-label-display{
+  color:var(--gold-light);
+  letter-spacing:2.2px;
+}
+.stat-count-suffix{
+  font-family:'Manrope',sans-serif;
+  font-size:0.38em;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-left:4px;
+  vertical-align:middle;
+}
+
+/* BLOG PREVIEW CARD */
+.blog-preview-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .4s ease;
+  height:100%;
+  box-shadow:var(--shadow-light);
+}
+.blog-preview-card:hover{transform:translateY(-6px);border-color:var(--accent-gold);}
+.blog-preview-card img{height:220px;width:100%;object-fit:cover;}
+.blog-preview-body{padding:26px;}
+
+/* FOOTER */
+footer{background:var(--primary-navy);color:var(--bg-ivory);border-top:1px solid var(--line);padding:80px 0 0;}
+footer h6{font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-gold);margin-bottom:22px;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer ul li{margin-bottom:12px;}
+footer ul li a{color:rgba(248,246,241,0.75);font-size:0.9rem;transition:color .3s;}
+footer ul li a:hover{color:var(--accent-gold);}
+.footer-social a{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;margin-right:8px;color:var(--bg-ivory);
+  transition:all .3s ease;
+}
+.footer-social a:hover{background:var(--accent-gold);color:var(--primary-navy);border-color:var(--accent-gold);}
+.footer-bottom{border-top:1px solid var(--line);margin-top:60px;padding:22px 0;font-size:0.8rem;color:rgba(248,246,241,0.65);}
+.newsletter-input{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--bg-ivory);padding:10px 0;}
+.newsletter-input:focus{outline:none;border-bottom-color:var(--accent-gold);}
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--primary-navy, #0B132B);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  opacity:1;visibility:visible;
+  transition:opacity 0.35s cubic-bezier(.19,1,.22,1), visibility 0.35s ease;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#preloader.preloader-hidden{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+.preloader-luxury-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+
+.preloader-crest-wrapper{
+  position:relative;width:76px;height:76px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.preloader-crest-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px dashed #D4AF6A;
+  animation:crestSpinClockwise 12s linear infinite;
+}
+
+.preloader-crest-ring-inner{
+  position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(229,195,120,0.4);
+  animation:crestSpinCounter 8s linear infinite;
+}
+
+@keyframes crestSpinClockwise{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes crestSpinCounter{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+
+.preloader-crest-icon{
+  font-size:1.6rem;color:#D4AF6A;position:relative;z-index:2;
+  filter:drop-shadow(0 0 12px rgba(212,175,106,0.7));
+  animation:crestPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes crestPulse{
+  0%{transform:scale(0.95);opacity:0.85;}
+  100%{transform:scale(1.1);opacity:1;filter:drop-shadow(0 0 20px rgba(229,195,120,0.95));}
+}
+
+.pl-logo-img{
+  height:52px;width:auto;max-width:220px;object-fit:contain;display:block;
+  margin-bottom:18px;filter:drop-shadow(0 4px 15px rgba(0,0,0,0.4));
+}
+
+.pl-bar{
+  width:200px;height:3px;background:rgba(255,255,255,0.12);
+  border-radius:3px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.pl-bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0%;
+  background:linear-gradient(90deg, #D4AF6A, #E5C378, #FFFFFF);
+  border-radius:3px;box-shadow:0 0 12px rgba(212,175,106,0.9);
+  animation:fastGoldSweep 0.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes fastGoldSweep{
+  0%{width:0%;}
+  50%{width:70%;}
+  100%{width:100%;}
+}
+
+.preloader-tagline{
+  font-family:'Bodoni Moda',serif;
+  font-size:0.72rem;letter-spacing:3px;color:#D4AF6A;
+  margin-top:14px;text-transform:uppercase;font-weight:600;opacity:0.9;
+}
+
+.reveal{opacity:0;}
+
+/* CINEMATIC HERO TEXT REVEAL SYSTEM */
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5 {
+  opacity: 0 !important;
+  transform: translateY(50px) scale(0.96);
+  filter: blur(12px);
+  will-change: transform, opacity, filter;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-cinematic-active .hero-reveal-1 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.15s !important;
+}
+
+.hero-cinematic-active .hero-reveal-2 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.35s !important;
+}
+
+.hero-cinematic-active .hero-reveal-3 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.55s !important;
+}
+
+.hero-cinematic-active .hero-reveal-4 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.75s !important;
+}
+
+.hero-cinematic-active .hero-reveal-5 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.95s !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LUXURY FAST PRELOADER WITH STACKLY LOGO & HOTEL CREST -->
+<div id="preloader">
+  <div class="preloader-luxury-box">
+    <div class="preloader-crest-wrapper">
+      <div class="preloader-crest-ring"></div>
+      <div class="preloader-crest-ring-inner"></div>
+      <div class="preloader-crest-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+    </div>
+    <img src="logo_matching_light.webp" alt="Stackly Luxury Hotel" class="pl-logo-img">
+    <div class="pl-bar">
+      <div class="pl-bar-fill"></div>
+    </div>
+    <div class="preloader-tagline">STAY AT STACKLY • SALEM</div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" style="position:fixed;bottom:26px;right:26px;z-index:999;width:48px;height:48px;border-radius:50%;background:var(--accent-gold);color:var(--primary-navy);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .4s ease;border:none;"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-stackly" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand py-0" href="index.html">
+      <img src="logo_matching_light.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <div class="mobile-menu-header d-lg-none">
+        <a href="index.html">
+          <img src="logo_matching_light.webp" alt="Stackly Logo" class="mobile-menu-logo">
+        </a>
+        <button class="mobile-menu-close-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <ul class="navbar-nav mx-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-link-stackly active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="rooms.html">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="contact.html">Contact</a></li>
+      </ul>
+      <a href="login.html" class="nav-link nav-link-stackly nav-login-btn">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO WITH VIDEO BACKGROUND + 4 HD IMAGES SLIDESHOW -->
+<!-- HERO WITH HIGH DEFINITION LUXURY HOTEL IMAGE SLIDESHOW -->
+<section class="hero" id="home">
+
+  <!-- 4 HD Luxury Hotel Background Image Slides -->
+  <div class="hero-slider-bg">
+    <!-- Slide 0: Breathtaking Twilight Ultra-Luxury Hotel -->
+    <div class="hero-slide active" style="background-image:url('images/hotel_img_e4d71e1532.webp');"></div>
+    <!-- Slide 1: Oceanfront Luxury Pool Deck -->
+    <div class="hero-slide" style="background-image:url('images/hotel_img_8bfec64f25.webp');"></div>
+    <!-- Slide 2: Sunset Villa & Infinity Pool -->
+    <div class="hero-slide" style="background-image:url('images/hotel_img_c155223c29.webp');"></div>
+    <!-- Slide 3: Oceanfront Luxury Presidential Suite -->
+    <div class="hero-slide" style="background-image:url('images/hotel_img_8a722e3693.webp');"></div>
+  </div>
+
+  <!-- Gradient Contrast Overlay for 100% Text Clarity & Image Visibility -->
+  <div class="hero-overlay"></div>
+
+  <!-- Interactive Slide Navigation Dots -->
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot active" onclick="window.location.href=\'404.html\';'404.html\';'404.html\';'404.html\';'404.html\';'404.html\';'404.html\';'404.html\';'404.html\';" title="Luxury Resort Entrance"></button>
+    <button class="hero-dot" onclick="goToHeroSlide(1)" title="Oceanfront Pool"></button>
+    <button class="hero-dot" onclick="goToHeroSlide(2)" title="Sunset Villa"></button>
+    <button class="hero-dot" onclick="goToHeroSlide(3)" title="Presidential Suite"></button>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="container hero-content">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="weather-badge hero-reveal-1" id="heroWeather">
+          <span class="pulse-dot"></span> LIVE &nbsp;•&nbsp; Bayview Promenade &nbsp;•&nbsp; 26°C Sunny &nbsp;•&nbsp; Local Time: 15:00
+        </div>
+        <div class="eyebrow hero-reveal-2" id="heroEyebrow">An Oceanfront Sanctuary of Quiet Luxury</div>
+        <h1 class="hero-title hero-reveal-3 mt-3" id="heroTitle">Where Coastal Elegance Meets <span class="script text-gold">Timeless Luxury</span></h1>
+        <p class="hero-sub hero-reveal-4 mt-4" id="heroSub">Immerse yourself in panoramic oceanfront vistas, Michelin-starred gastronomy, and private sanctuary villas crafted for those who seek extraordinary serenity.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col-12 d-flex justify-content-center justify-content-lg-start gap-3" id="heroBtns" class="hero-reveal-5">
+        <a href="rooms.html?category=suite" class="btn btn-gold">Explore Suites</a>
+        <a href="404.html" class="btn btn-outline-ivory">Discover Stackly</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- REDESIGNED UNIQUE LUXURY BOOKING POD -->
+<div class="container">
+  <form class="booking-widget" id="bookingWidget" onsubmit="event.preventDefault(); checkPodAvailability(this);" novalidate>
+    <div class="row g-4 align-items-end">
+      <div class="col-6 col-lg-2">
+        <label><i class="fa-regular fa-calendar-check"></i> Check In</label>
+        <input type="date" class="form-control" id="widgetCheckIn" required>
+      </div>
+      <div class="col-6 col-lg-2">
+        <label><i class="fa-regular fa-calendar-xmark"></i> Check Out</label>
+        <input type="date" class="form-control" id="widgetCheckOut" required>
+      </div>
+      <div class="col-6 col-lg-2">
+        <label><i class="fa-solid fa-users"></i> Guests</label>
+        <select class="form-select" id="widgetGuests">
+          <option>1 Guest</option>
+          <option selected>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4+ Guests</option>
+        </select>
+      </div>
+      <div class="col-6 col-lg-3">
+        <label><i class="fa-solid fa-key"></i> Accommodation</label>
+        <select class="form-select" id="widgetAccommodation">
+          <option>Deluxe Suite ($320)</option>
+          <option>Executive Suite ($540)</option>
+          <option>Ocean Villa ($890)</option>
+          <option>Skyline Penthouse ($1,250)</option>
+          <option>Royal Presidential ($2,100)</option>
+        </select>
+      </div>
+      <div class="col-12 col-lg-3">
+        <button type="submit" class="btn btn-gold w-100 text-center py-3"><i class="fa-solid fa-magnifying-glass me-2"></i>Check Availability</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- INFINITE LEFT-TO-RIGHT MOVING LUXURY TICKER MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fa-solid fa-star"></i> Michelin Haute Cuisine</div>
+    <div class="marquee-item"><i class="fa-solid fa-water"></i> Private Heated Saltwater Plunge Pools</div>
+    <div class="marquee-item"><i class="fa-solid fa-user-tie"></i> 24/7 Dedicated Personal Butler Service</div>
+    <div class="marquee-item"><i class="fa-solid fa-sailboat"></i> Private 65ft Yacht & Helipad Access</div>
+    <div class="marquee-item"><i class="fa-solid fa-spa"></i> Oceanfront Mineral Hydrotherapy Spa</div>
+    <div class="marquee-item"><i class="fa-solid fa-wine-glass"></i> Subterranean Rare Wine Vaults</div>
+    <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> 100% Soundproofed Acoustic Teak Suites</div>
+    <!-- Duplicated items for seamless infinite left-to-right loop -->
+    <div class="marquee-item"><i class="fa-solid fa-star"></i> Michelin Haute Cuisine</div>
+    <div class="marquee-item"><i class="fa-solid fa-water"></i> Private Heated Saltwater Plunge Pools</div>
+    <div class="marquee-item"><i class="fa-solid fa-user-tie"></i> 24/7 Dedicated Personal Butler Service</div>
+    <div class="marquee-item"><i class="fa-solid fa-sailboat"></i> Private 65ft Yacht & Helipad Access</div>
+    <div class="marquee-item"><i class="fa-solid fa-spa"></i> Oceanfront Mineral Hydrotherapy Spa</div>
+    <div class="marquee-item"><i class="fa-solid fa-wine-glass"></i> Subterranean Rare Wine Vaults</div>
+    <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> 100% Soundproofed Acoustic Teak Suites</div>
+  </div>
+</div>
+
+<!-- SECTION 1: ESSENCE OF QUIET LUXURY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">The Stackly Experience</div>
+      <h2>Designed Around Restraint & Elegance</h2>
+      <p style="color:var(--text-muted);max-width:650px;margin:16px auto 0;font-size:1.02rem;">Uncompromising craftsmanship, organic materials, and intuitive service that reads your preferences before you ask.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="feature-card">
+          <img src="images/hotel_img_1d0bb6fa0e.webp" alt="Architectural Harmony">
+          <div class="feature-card-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Architectural Isolation</span>
+            <h4 class="mt-2 mb-3">Acoustic Serenity</h4>
+            <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.8;">Triple-glazed floor-to-ceiling glass and custom acoustic teak paneling block all outside noise so the ocean breeze remains your ambient background.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="feature-card">
+          <img src="images/hotel_img_8423ff2e1c.webp" alt="Ocean Sanctuary">
+          <div class="feature-card-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Private Waters</span>
+            <h4 class="mt-2 mb-3">Infinity Plunge Pools</h4>
+            <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.8;">Every villa features a private heated saltwater plunge pool overlooking the bay with custom daybeds, outdoor marble showers, and ice towel service.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="feature-card">
+          <img src="images/hotel_img_de8c829d63.webp" alt="Bespoke Butler">
+          <div class="feature-card-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Intuitive Care</span>
+            <h4 class="mt-2 mb-3">24/7 Dedicated Butler</h4>
+            <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.8;">From unpacking your luggage to preparing custom aromatherapy baths and organizing private yacht charters, your personal butler handles every detail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW UNIQUE SECTION: BESPOKE CURATIONS WITH ROUNDING IMAGE ANIMATIONS -->
+<section class="section-pad bg-navy position-relative">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Signature Curations</div>
+      <h2 style="color:var(--bg-white);">Unique Experiences Crafted for Discerning Guests</h2>
+      <p style="color:rgba(248,246,241,0.85);max-width:650px;margin:16px auto 0;font-size:1.02rem;">Explore bespoke resort rituals featuring rotating 360° circular imagery and personal butler concierge service.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Curation 1: Subterranean Cellar -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="curation-card bg-navy-light text-center p-4 border border-secondary border-opacity-25 rounded-3 position-relative" style="background:var(--navy-light);">
+          <!-- Rotating Seal Badge -->
+          <div class="rotating-seal-badge">
+            <svg viewBox="0 0 100 100">
+              <path id="curve1" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+              <text fill="#D4AF6A" font-size="10" font-weight="700" letter-spacing="2">
+                <textPath href="#curve1">★ STACKLY RARE CELLARS ★</textPath>
+              </text>
+            </svg>
+          </div>
+          
+          <!-- Rounding / Rotating Animated Image Badge -->
+          <div class="rotate-avatar-wrap">
+            <div class="rotate-dashed-ring"></div>
+            <div class="rotate-dotted-ring"></div>
+            <img src="images/hotel_img_ebd512ae8c.webp" alt="Sommelier Cellar" class="round-animated-avatar">
+          </div>
+
+          <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Subterranean Vaults</span>
+          <h4 style="color:var(--bg-white);" class="mt-2 mb-3">1,800+ Vintage Wine Tastings</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.8;">Private candlelit sommelier sessions inside our subterranean granite vault featuring premier Grand Cru vintages and rare artisanal pairings.</p>
+          <a href="404.html" class="btn btn-outline-ivory mt-3 btn-sm">Reserve Cellar Tour</a>
+        </div>
+      </div>
+
+      <!-- Curation 2: Yacht & Heli Transfers -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="curation-card bg-navy-light text-center p-4 border border-secondary border-opacity-25 rounded-3 position-relative" style="background:var(--navy-light);">
+          <!-- Rotating Seal Badge -->
+          <div class="rotating-seal-badge">
+            <svg viewBox="0 0 100 100">
+              <path id="curve2" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+              <text fill="#D4AF6A" font-size="10" font-weight="700" letter-spacing="2">
+                <textPath href="#curve2">★ PRIVATE YACHT & HELI ★</textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Rounding / Rotating Animated Image Badge -->
+          <div class="rotate-avatar-wrap">
+            <div class="rotate-dashed-ring"></div>
+            <div class="rotate-dotted-ring"></div>
+            <img src="images/hotel_img_abc3ee1801.webp" alt="Yacht Excursions" class="round-animated-avatar">
+          </div>
+
+          <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Ocean & Sky Excursions</span>
+          <h4 style="color:var(--bg-white);" class="mt-2 mb-3">65ft Yacht & Helicopter Transit</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.8;">Seamless 12-minute rooftop helipad arrivals and sunset champagne cruises aboard our private luxury motor yacht *Stackly II*.</p>
+          <a href="404.html" class="btn btn-outline-ivory mt-3 btn-sm">Explore Charters</a>
+        </div>
+      </div>
+
+      <!-- Curation 3: Hydrotherapy Spa Rituals -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="curation-card bg-navy-light text-center p-4 border border-secondary border-opacity-25 rounded-3 position-relative" style="background:var(--navy-light);">
+          <!-- Rotating Seal Badge -->
+          <div class="rotating-seal-badge">
+            <svg viewBox="0 0 100 100">
+              <path id="curve3" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+              <text fill="#D4AF6A" font-size="10" font-weight="700" letter-spacing="2">
+                <textPath href="#curve3">★ SERENE HYDROTHERAPY ★</textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Rounding / Rotating Animated Image Badge -->
+          <div class="rotate-avatar-wrap">
+            <div class="rotate-dashed-ring"></div>
+            <div class="rotate-dotted-ring"></div>
+            <img src="images/hotel_img_f226a04153.webp" alt="Hydrotherapy Spa" class="round-animated-avatar">
+          </div>
+
+          <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Mineral Hydrotherapy</span>
+          <h4 style="color:var(--bg-white);" class="mt-2 mb-3">Sea Salt & Mineral Wellness</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.8;">Heated oceanwater immersion pools, Himalayan salt saunas, and custom deep-tissue botanical massages tailored by master therapists.</p>
+          <a href="404.html" class="btn btn-outline-ivory mt-3 btn-sm">View Spa Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: ABOUT STORY & NUMERICAL MILESTONES -->
+<section class="section-pad bg-navy">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="position-relative">
+          <img src="images/hotel_img_09a59c3e6c.webp" alt="Stackly Grand Lounge" class="w-100 rounded shadow-lg border border-secondary border-opacity-25">
+        </div>
+      </div>
+      <div class="col-lg-6 ps-lg-5 reveal">
+        <div class="eyebrow hero-reveal-2">Our Legacy & Standards</div>
+        <h2 style="color:var(--bg-white);">Twenty-Two Years of Welcoming the World</h2>
+        <p class="mt-4" style="color:rgba(248,246,241,0.85);line-height:1.9;">Founded in 2004 on the pristine Bayview coastline, Stackly was conceived as a sanctuary where world leaders, artists, and discerning travelers retreat to slow time down. We pair quiet luxury with environmental stewardship.</p>
+
+        <div class="row mt-4" id="statsRow">
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-box"><h3 data-count="22" style="color:var(--accent-gold);">0</h3><p style="color:rgba(248,246,241,0.75);font-size:0.85rem;">Years of Service</p></div>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-box"><h3 data-count="128" style="color:var(--accent-gold);">0</h3><p style="color:rgba(248,246,241,0.75);font-size:0.85rem;">Suites & Villas</p></div>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-box"><h3 data-count="96" data-suffix="%" style="color:var(--accent-gold);">0</h3><p style="color:rgba(248,246,241,0.75);font-size:0.85rem;">Satisfaction %</p></div>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="stat-box"><h3 data-count="14" style="color:var(--accent-gold);">0</h3><p style="color:rgba(248,246,241,0.75);font-size:0.85rem;">Global Awards</p></div>
+          </div>
+        </div>
+        <a href="404.html" class="btn btn-outline-ivory mt-2">Discover Our Heritage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FEATURED ACCOMMODATION CATALOG -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <div class="eyebrow hero-reveal-2">Accommodations</div>
+      <h2>Suites & Villas Designed for Total Repose</h2>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="d-flex justify-content-center flex-wrap mb-5 reveal">
+      <button class="filter-btn active" onclick="filterHomeRooms('all', this)">All Accommodations</button>
+      <button class="filter-btn" onclick="filterHomeRooms('suite', this)">Suites</button>
+      <button class="filter-btn" onclick="filterHomeRooms('villa', this)">Villas</button>
+      <button class="filter-btn" onclick="filterHomeRooms('penthouse', this)">Penthouses</button>
+    </div>
+
+    <div class="row g-4" id="homeRoomsGrid">
+      <!-- Suite 1 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="suite">
+        <div class="room-card">
+          <img src="images/hotel_img_0ab2f23109.webp" alt="Deluxe Ocean Room">
+          <div class="room-price">$320 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Deluxe Ocean Room</h4>
+              <p>42 m² of warm minimalist architecture with a private balcony, rain shower, and king bed.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>2 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>42 m²</span>
+                <span><i class="fa-solid fa-water"></i>Ocean View</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Room Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite 2 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="suite">
+        <div class="room-card">
+          <img src="images/hotel_img_e1b5c1dd38.webp" alt="Executive Bay Suite">
+          <div class="room-price">$540 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Executive Bay Suite</h4>
+              <p>68 m² lounge suite featuring marble soaking tub, walk-in closet, and 24/7 dedicated butler.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>3 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>68 m²</span>
+                <span><i class="fa-solid fa-bell-concierge"></i>24/7 Butler</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Suite Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite 3 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="villa">
+        <div class="room-card">
+          <img src="images/hotel_img_ca73b77491.webp" alt="Ocean Plunge Villa">
+          <div class="room-price">$890 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Ocean Plunge Villa</h4>
+              <p>110 m² standalone beach villa featuring private heated plunge pool and direct beach path.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>4 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>110 m²</span>
+                <span><i class="fa-solid fa-water"></i>Private Pool</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Villa Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite 4 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="suite">
+        <div class="room-card">
+          <img src="images/hotel_img_eb24b24e76.webp" alt="Terrace Panorama Suite">
+          <div class="room-price">$680 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Terrace Panorama Suite</h4>
+              <p>85 m² wrap-around private terrace with outdoor daybeds, fire pit, and private Jacuzzi.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>3 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>85 m²</span>
+                <span><i class="fa-solid fa-hot-tub-person"></i>Jacuzzi</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Suite Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite 5 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="penthouse">
+        <div class="room-card">
+          <img src="images/hotel_img_961cf80a48.webp" alt="Skyline Penthouse">
+          <div class="room-price">$1,250 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Skyline Penthouse</h4>
+              <p>150 m² top-floor duplex featuring 360-degree glass windows and private dining salon.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>4 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>150 m²</span>
+                <span><i class="fa-solid fa-crown"></i>Penthouse Deck</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Penthouse Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suite 6 -->
+      <div class="col-lg-4 col-md-6 h-room-item reveal" data-category="penthouse">
+        <div class="room-card">
+          <img src="images/hotel_img_a2c24d2af7.webp" alt="Royal Presidential Residence">
+          <div class="room-price">$2,100 / night</div>
+          <div class="room-card-body">
+            <div>
+              <h4>Royal Presidential Residence</h4>
+              <p>240 m² grand sanctuary with 2 master bedrooms, private sauna, and chef kitchen team.</p>
+              <div class="room-tags mb-3">
+                <span><i class="fa-solid fa-user"></i>6 Guests</span>
+                <span><i class="fa-solid fa-expand"></i>240 m²</span>
+                <span><i class="fa-solid fa-spa"></i>In-suite Sauna</span>
+              </div>
+            </div>
+            <a href="404.html" class="btn btn-gold w-100">Explore Royal Residence</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 reveal">
+      <a href="404.html" class="btn btn-outline-navy">Browse Full 8-Suite Comparison Matrix</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: A DAY AT STACKLY EXPERIENCE TIMELINE -->
+<section class="section-pad bg-navy">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Curated Itinerary</div>
+      <h2 style="color:var(--bg-white);">A Day at Stackly</h2>
+      <p style="color:rgba(248,246,241,0.85);max-width:550px;margin:12px auto 0;">Experience how hours unfold seamlessly from sunrise yoga to midnight sommelier pairings.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="day-step" style="background:var(--navy-light);border-color:var(--line);">
+          <div class="day-num" style="color:rgba(201,162,39,0.3);">01</div>
+          <div class="day-time">07:30 AM</div>
+          <h4 style="color:var(--bg-white);">Sunrise Ocean Yoga</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.7;">Guided mindfulness and breathwork on the private east pavilion as dawn illuminates the bay.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="day-step" style="background:var(--navy-light);border-color:var(--line);">
+          <div class="day-num" style="color:rgba(201,162,39,0.3);">02</div>
+          <div class="day-time">11:00 AM</div>
+          <h4 style="color:var(--bg-white);">The Serene Spa Ritual</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.7;">Deep ocean mineral wraps and hydrotherapy pool soaking guided by master therapists.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="day-step" style="background:var(--navy-light);border-color:var(--line);">
+          <div class="day-num" style="color:rgba(201,162,39,0.3);">03</div>
+          <div class="day-time">05:30 PM</div>
+          <h4 style="color:var(--bg-white);">Sunset Yacht Cruise</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.7;">Champagne and canapés aboard our private 65ft motor yacht *Stackly II* along coastal coves.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="day-step" style="background:var(--navy-light);border-color:var(--line);">
+          <div class="day-num" style="color:rgba(201,162,39,0.3);">04</div>
+          <div class="day-time">08:00 PM</div>
+          <h4 style="color:var(--bg-white);">Michelin Tasting Menu</h4>
+          <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;line-height:1.7;">7-course culinary pairing by Executive Chef Antoine Vance at *L'Horizon* restaurant.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: VIRTUAL RESORT WALKTHROUGH TEASER -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="eyebrow hero-reveal-2 mb-2">Immersive Preview</div>
+        <h2 class="mb-4">Take a 360° Tour of Our Ocean Sanctuary</h2>
+        <p style="color:var(--text-muted);line-height:1.9;" class="mb-4">Preview our marble suites, cliffside infinity pools, and serene spa pavilions from anywhere in the world. Experience the architectural acoustics before stepping foot on property.</p>
+        <button class="btn btn-gold" onclick="window.location.href='404.html';"><i class="fa-solid fa-play me-2"></i>Launch Virtual Tour</button>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="tour-preview-box">
+          <img src="images/hotel_img_4f747da82a.webp" alt="Virtual Tour Teaser">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: GASTRONOMY & MICHELIN DINING SHOWCASE -->
+<section class="section-pad bg-navy">
+  <div class="container">
+    <div class="row align-items-center mb-5 reveal">
+      <div class="col-lg-6">
+        <div class="eyebrow hero-reveal-2">Michelin Dining & Cellar</div>
+        <h2 style="color:var(--bg-white);">Unforgettable Culinary Journeys</h2>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <a href="404.html" class="btn btn-outline-ivory">Explore All Dining Venues</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="dining-card">
+          <img src="images/hotel_img_b9ae6e5dbe.webp" alt="L'Horizon Michelin Dining">
+          <div class="dining-overlay">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.78rem;letter-spacing:1.5px;">Flagship Dining</span>
+            <h4 class="mt-1">L'Horizon Restaurant</h4>
+            <p style="color:rgba(248,246,241,0.85);font-size:0.85rem;" class="mb-0">Coastal French haute cuisine led by Executive Chef Antoine Vance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="dining-card">
+          <img src="images/hotel_img_a844292fc4.webp" alt="Sommelier Wine Vault">
+          <div class="dining-overlay">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.78rem;letter-spacing:1.5px;">Underground Cellar</span>
+            <h4 class="mt-1">The Sommelier Vaults</h4>
+            <p style="color:rgba(248,246,241,0.85);font-size:0.85rem;" class="mb-0">Over 1,800 rare vintages paired with artisanal cheeses.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="dining-card">
+          <img src="images/hotel_img_5b43040a02.webp" alt="Rooftop Cocktail Bar">
+          <div class="dining-overlay">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.78rem;letter-spacing:1.5px;">Rooftop Sunset Lounge</span>
+            <h4 class="mt-1">Aura Botanical Bar</h4>
+            <p style="color:rgba(248,246,241,0.85);font-size:0.85rem;" class="mb-0">Handcrafted botanical cocktails and 360-degree ocean panoramas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: THE SERENE SPA & WELLNESS BANNER -->
+<section class="section-pad spa-banner text-center">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 reveal">
+        <div class="eyebrow hero-reveal-2 mb-2">Holistic Rejuvenation</div>
+        <h2 class="mb-4">The Serene Spa Pavilion</h2>
+        <p style="color:var(--bg-ivory);font-size:1.05rem;line-height:1.9;" class="mb-4">Immerse yourself in marine hydrotherapy circuits, heated mineral hammams, and bespoke massage rituals formulated with organic deep-sea minerals.</p>
+        <a href="404.html" class="btn btn-gold">Book Spa Experience</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: PRIVATE YACHT & HELIPAD EXCURSIONS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="eyebrow hero-reveal-2">Bespoke Excursions</div>
+        <h2 class="mb-4">Private Yacht Charters & Rooftop Helipad</h2>
+        <p style="color:var(--text-muted);line-height:1.9;">Explore hidden island coves and secluded coral reefs aboard the hotel's 65-foot private motor yacht *Stackly II*. For seamless arrivals, our rooftop helipad provides priority transfers directly from international terminals.</p>
+        <ul class="mt-4 list-unstyled" style="color:var(--text-muted);line-height:2;">
+          <li><i class="fa-solid fa-check text-gold me-2"></i>Private Sunset Champagne Yacht Charters</li>
+          <li><i class="fa-solid fa-check text-gold me-2"></i>Direct Rooftop Helipad Airport Clearance</li>
+          <li><i class="fa-solid fa-check text-gold me-2"></i>Chauffeured Mercedes-Maybach Escort</li>
+        </ul>
+        <a href="404.html" class="btn btn-outline-navy mt-3">Inquire Charter Services</a>
+      </div>
+      <div class="col-lg-6 reveal">
+        <img src="images/hotel_img_ebe5624e87.webp" alt="Private Yacht Charter" class="rounded shadow-lg border border-secondary border-opacity-25 w-100">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW UNIQUE SECTION: INFINITE LEFT-TO-RIGHT MOVING LUXURY IMAGE GALLERY -->
+<section class="moving-img-gallery-section">
+  <div class="container mb-4 text-center reveal">
+    <div class="eyebrow hero-reveal-2">Visual Sanctuary</div>
+    <h2 style="color:var(--bg-white);">Gliding Vistas of Coastal Luxury</h2>
+    <p style="color:rgba(248,246,241,0.8);max-width:600px;margin:12px auto 0;font-size:0.98rem;">Hover over any image card to pause the motion and explore our architectural sanctuaries.</p>
+  </div>
+
+  <div class="moving-img-track">
+    <!-- Image Card 1 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-water me-1"></i> Infinity Villa</span>
+      <img src="images/hotel_img_5b43040a02.webp" alt="Infinity Villa">
+      <div class="moving-img-overlay">
+        <h5>Oceanfront Plunge Villa</h5>
+        <p>Private heated saltwater pool overlooking the bay</p>
+      </div>
+    </div>
+
+    <!-- Image Card 2 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-sailboat me-1"></i> Motor Yacht</span>
+      <img src="images/hotel_img_a2c24d2af7.webp" alt="Motor Yacht">
+      <div class="moving-img-overlay">
+        <h5>Stackly II Charter</h5>
+        <p>65ft motor yacht for sunset champagne cruises</p>
+      </div>
+    </div>
+
+    <!-- Image Card 3 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-spa me-1"></i> Serene Spa</span>
+      <img src="images/hotel_img_7c28681b41.webp" alt="Serene Spa">
+      <div class="moving-img-overlay">
+        <h5>Hydrotherapy Pavilion</h5>
+        <p>Deep-sea mineral wraps and thermal pool rituals</p>
+      </div>
+    </div>
+
+    <!-- Image Card 4 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-utensils me-1"></i> Haute Cuisine</span>
+      <img src="images/hotel_img_b9ae6e5dbe.webp" alt="Haute Cuisine">
+      <div class="moving-img-overlay">
+        <h5>L'Horizon Restaurant</h5>
+        <p>Michelin-starred tasting menu by Chef Vance</p>
+      </div>
+    </div>
+
+    <!-- Image Card 5 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-wine-glass me-1"></i> Rare Cellar</span>
+      <img src="images/hotel_img_a844292fc4.webp" alt="Rare Cellar">
+      <div class="moving-img-overlay">
+        <h5>Sommelier Wine Vault</h5>
+        <p>Subterranean granite cellar with 1,800+ vintages</p>
+      </div>
+    </div>
+
+    <!-- Image Card 6 -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-bed me-1"></i> Royal Suite</span>
+      <img src="images/hotel_img_8423ff2e1c.webp" alt="Royal Suite">
+      <div class="moving-img-overlay">
+        <h5>Presidential Ocean Suite</h5>
+        <p>100% acoustic teak insulated master bedroom</p>
+      </div>
+    </div>
+
+    <!-- DUPLICATED CARDS FOR SEAMLESS 100% INFINITE LEFT-TO-RIGHT LOOP -->
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-water me-1"></i> Infinity Villa</span>
+      <img src="images/hotel_img_5b43040a02.webp" alt="Infinity Villa">
+      <div class="moving-img-overlay">
+        <h5>Oceanfront Plunge Villa</h5>
+        <p>Private heated saltwater pool overlooking the bay</p>
+      </div>
+    </div>
+
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-sailboat me-1"></i> Motor Yacht</span>
+      <img src="images/hotel_img_a2c24d2af7.webp" alt="Motor Yacht">
+      <div class="moving-img-overlay">
+        <h5>Stackly II Charter</h5>
+        <p>65ft motor yacht for sunset champagne cruises</p>
+      </div>
+    </div>
+
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-spa me-1"></i> Serene Spa</span>
+      <img src="images/hotel_img_7c28681b41.webp" alt="Serene Spa">
+      <div class="moving-img-overlay">
+        <h5>Hydrotherapy Pavilion</h5>
+        <p>Deep-sea mineral wraps and thermal pool rituals</p>
+      </div>
+    </div>
+
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-utensils me-1"></i> Haute Cuisine</span>
+      <img src="images/hotel_img_b9ae6e5dbe.webp" alt="Haute Cuisine">
+      <div class="moving-img-overlay">
+        <h5>L'Horizon Restaurant</h5>
+        <p>Michelin-starred tasting menu by Chef Vance</p>
+      </div>
+    </div>
+
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-wine-glass me-1"></i> Rare Cellar</span>
+      <img src="images/hotel_img_a844292fc4.webp" alt="Rare Cellar">
+      <div class="moving-img-overlay">
+        <h5>Sommelier Wine Vault</h5>
+        <p>Subterranean granite cellar with 1,800+ vintages</p>
+      </div>
+    </div>
+
+    <div class="moving-img-card">
+      <span class="moving-img-badge"><i class="fa-solid fa-bed me-1"></i> Royal Suite</span>
+      <img src="images/hotel_img_8423ff2e1c.webp" alt="Royal Suite">
+      <div class="moving-img-overlay">
+        <h5>Presidential Ocean Suite</h5>
+        <p>100% acoustic teak insulated master bedroom</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: GLOBAL PRESS & ACCLAIM TICKER -->
+<section class="section-pad bg-navy">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Global Accolades</div>
+      <h2 style="color:var(--bg-white);">Celebrated by Critics Worldwide</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="press-card" style="background:var(--navy-light);border-color:var(--line);">
+          <h5 style="color:var(--accent-gold);">Forbes Travel Guide 2026</h5>
+          <p style="color:rgba(248,246,241,0.85);font-size:0.9rem;" class="mt-2">"Five Stars — Stackly represents the gold standard of quiet coastal luxury and intuitive butler service."</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="press-card" style="background:var(--navy-light);border-color:var(--line);">
+          <h5 style="color:var(--accent-gold);">Travel + Leisure Awards</h5>
+          <p style="color:rgba(248,246,241,0.85);font-size:0.9rem;" class="mt-2">"Named among the Top 10 Luxury Coastal Hotels in the World for six consecutive years."</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="press-card" style="background:var(--navy-light);border-color:var(--line);">
+          <h5 style="color:var(--accent-gold);">Michelin Guide 2026</h5>
+          <p style="color:rgba(248,246,241,0.85);font-size:0.9rem;" class="mt-2">"L'Horizon awarded Michelin Star status for culinary precision and sustainable seafood sourcing."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: VERIFIED GUEST REVIEWS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Guest Testimonials</div>
+      <h2>Unforgettable Memories</h2>
+    </div>
+
+    <div class="row g-4">
+      <!-- Testimonial 1 -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-img-box">
+            <img src="images/hotel_img_ca73b77491.webp" alt="Ocean Villa Plunge Pool">
+            <div class="testimonial-avatar-thumb">
+              <img src="images/hotel_img_f2c1d87da5.webp" alt="Lady Eleanor Sterling">
+            </div>
+          </div>
+          <div class="testimonial-body">
+            <div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.8;">"Our stay in the Ocean Villa was unmatched. Having a private plunge pool right by the water with butler service made our anniversary trip unforgettable."</p>
+            </div>
+            <div class="mt-3">
+              <div class="font-weight-bold" style="font-size:0.9rem;color:var(--primary-navy);">— Lady Eleanor Sterling</div>
+              <span style="color:var(--accent-gold);font-size:0.75rem;font-weight:600;">Verified Guest • London, UK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-img-box">
+            <img src="images/hotel_img_b9ae6e5dbe.webp" alt="Michelin Dining">
+            <div class="testimonial-avatar-thumb">
+              <img src="images/hotel_img_7889991b8a.webp" alt="David & Victoria K.">
+            </div>
+          </div>
+          <div class="testimonial-body">
+            <div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.8;">"The Michelin dining at L'Horizon and the sunset yacht charter were highlights of our year. Stackly is hospitality elevated to fine art."</p>
+            </div>
+            <div class="mt-3">
+              <div class="font-weight-bold" style="font-size:0.9rem;color:var(--primary-navy);">— David & Victoria K.</div>
+              <span style="color:var(--accent-gold);font-size:0.75rem;font-weight:600;">Verified Guest • Zurich, CH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-img-box">
+            <img src="images/hotel_img_7c28681b41.webp" alt="Serene Spa Hydrotherapy">
+            <div class="testimonial-avatar-thumb">
+              <img src="images/hotel_img_f681b8f46a.webp" alt="Marcus Aurelius B.">
+            </div>
+          </div>
+          <div class="testimonial-body">
+            <div>
+              <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.8;">"Impeccable acoustic design and tranquility. We slept better at Stackly than anywhere else on earth. The Serene Spa hydrotherapy is a must."</p>
+            </div>
+            <div class="mt-3">
+              <div class="font-weight-bold" style="font-size:0.9rem;color:var(--primary-navy);">— Marcus Aurelius B.</div>
+              <span style="color:var(--accent-gold);font-size:0.75rem;font-weight:600;">Verified Guest • Tokyo, JP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW UNIQUE SECTION: RESORT HERITAGE & LIVE STATS COUNTER BAR -->
+<section class="stats-counter-section">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-6 reveal">
+        <div class="stat-item-box">
+          <div class="stat-number-display" data-count="22" data-suffix="">22</div>
+          <div class="stat-label-display">Years of Quiet Luxury</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6 reveal">
+        <div class="stat-item-box">
+          <div class="stat-number-display" data-count="100" data-suffix="%">100%</div>
+          <div class="stat-label-display">Solar Microgrid Powered</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6 reveal">
+        <div class="stat-item-box">
+          <div class="stat-number-display" data-count="4500" data-suffix="+">4,500+</div>
+          <div class="stat-label-display">Coral Reef Fragments Planted</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-6 reveal">
+        <div class="stat-item-box">
+          <div class="stat-number-display" data-count="5" data-suffix=" Stars">5 Stars</div>
+          <div class="stat-label-display">Forbes & Michelin Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW UNIQUE SECTION: SIGNATURE BESPOKE RESORT JOURNEYS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Unrivaled Experiences</div>
+      <h2>Curated Resort Journeys</h2>
+      <p style="color:var(--text-muted);max-width:620px;margin:14px auto 0;font-size:1.02rem;">Immerse yourself in private motor yacht charters, subterranean sommelier tastings, and hydrotherapy wellness rituals.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Journey 1 -->
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="journey-card">
+          <div class="journey-img-wrapper">
+            <span class="journey-badge-floating"><i class="fa-solid fa-anchor me-1"></i> Maritime</span>
+            <img src="images/hotel_img_0405fa49b9.webp" alt="Motor Yacht Cruise">
+          </div>
+          <div class="journey-body">
+            <div>
+              <h4 class="mb-2">Sunset Yacht Excursions</h4>
+              <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">Private 65ft motor yacht charters with sommelier champagne & sunset coastal views.</p>
+            </div>
+            <a href="404.html" class="btn btn-outline-navy w-100 mt-3">Reserve Yacht</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey 2 -->
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="journey-card">
+          <div class="journey-img-wrapper">
+            <span class="journey-badge-floating"><i class="fa-solid fa-wine-glass me-1"></i> Sommelier</span>
+            <img src="images/hotel_img_d237444756.webp" alt="Subterranean Wine Cellar">
+          </div>
+          <div class="journey-body">
+            <div>
+              <h4 class="mb-2">Subterranean Cellar Vault</h4>
+              <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">Private tasting sessions in our subterranean granite vault housing 1,800+ rare vintages.</p>
+            </div>
+            <a href="404.html" class="btn btn-outline-navy w-100 mt-3">Book Tasting</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey 3 -->
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="journey-card">
+          <div class="journey-img-wrapper">
+            <span class="journey-badge-floating"><i class="fa-solid fa-spa me-1"></i> Wellness</span>
+            <img src="images/hotel_img_a2fc1d3acc.webp" alt="Serene Hydrotherapy Spa">
+          </div>
+          <div class="journey-body">
+            <div>
+              <h4 class="mb-2">Hydrotherapy Spa Rituals</h4>
+              <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">Multi-level thermal saltwater mineral circuits, Himalayan salt saunas, and marine wraps.</p>
+            </div>
+            <a href="404.html" class="btn btn-outline-navy w-100 mt-3">Explore Spa</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey 4 -->
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="journey-card">
+          <div class="journey-img-wrapper">
+            <span class="journey-badge-floating"><i class="fa-solid fa-utensils me-1"></i> Gastronomy</span>
+            <img src="images/hotel_img_190825a6cb.webp" alt="Michelin Chef Tasting">
+          </div>
+          <div class="journey-body">
+            <div>
+              <h4 class="mb-2">Michelin Chef's Table</h4>
+              <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">Exclusive 7-course coastal tasting menu prepared by Michelin-starred Executive Chef Vance.</p>
+            </div>
+            <a href="404.html" class="btn btn-outline-navy w-100 mt-3">Reserve Table</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: JOURNAL & EDITORIAL PREVIEW -->
+<section class="section-pad bg-navy">
+  <div class="container">
+    <div class="row align-items-center mb-5 reveal">
+      <div class="col-lg-6">
+        <div class="eyebrow hero-reveal-2">The Stackly Journal</div>
+        <h2 style="color:var(--bg-white);">Stories on Art, Gastronomy & Travel</h2>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <a href="404.html" class="btn btn-outline-ivory">Read All Journal Articles</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="blog-preview-card" style="background:var(--navy-light);border-color:var(--line);">
+          <img src="images/hotel_img_a2c24d2af7.webp" alt="Slow Living">
+          <div class="blog-preview-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Architecture</span>
+            <h4 class="mt-2 mb-2" style="color:var(--bg-white);">The Art of Slow Living</h4>
+            <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;" class="mb-3">How custom teak panels and acoustic glass create a shielded sanctuary.</p>
+            <a href="404.html" class="text-gold font-weight-bold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Read Article <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="blog-preview-card" style="background:var(--navy-light);border-color:var(--line);">
+          <img src="images/hotel_img_1f04c375c7.webp" alt="Culinary Secrets">
+          <div class="blog-preview-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Gastronomy</span>
+            <h4 class="mt-2 mb-2" style="color:var(--bg-white);">Culinary Philosophy</h4>
+            <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;" class="mb-3">Chef Antoine Vance on sourcing wild coastal ingredients.</p>
+            <a href="404.html" class="text-gold font-weight-bold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Read Article <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="blog-preview-card" style="background:var(--navy-light);border-color:var(--line);">
+          <img src="images/hotel_img_a844292fc4.webp" alt="Rare Vintages">
+          <div class="blog-preview-body">
+            <span class="text-gold text-uppercase font-weight-bold" style="font-size:0.75rem;letter-spacing:1.5px;">Wine & Spirits</span>
+            <h4 class="mt-2 mb-2" style="color:var(--bg-white);">5 Cellar Vintages</h4>
+            <p style="color:rgba(248,246,241,0.8);font-size:0.88rem;" class="mb-3">Our Sommelier reveals 5 rare vintages resting in underground vaults.</p>
+            <a href="404.html" class="text-gold font-weight-bold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Read Article <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">
+          <a href="index.html"><img src="logo_matching_light.webp" alt="Stackly Logo" class="footer-logo-img"></a>
+        </div>
+        <p style="color:rgba(248,246,241,0.8);font-size:0.9rem;line-height:1.8;">A quiet luxury hotel on the Bayview promenade — refined rooms, considered service, unforgettable stays.</p>
+        <div class="footer-social mt-4">
+          <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          <a href="404.html"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Explore</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="404.html">Book a Stay</a></li>
+          <li><a href="404.html">Check Availability</a></li>
+          <li><a href="404.html">Offers & Packages</a></li>
+          <li><a href="404.html">Manage Booking</a></li>
+          <li><a href="404.html">Group Reservations</a></li>
+          <li><a href="404.html">Private Events</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Stay In Touch</h6>
+        <p style="color:rgba(248,246,241,0.8);font-size:0.9rem;">Subscribe for seasonal offers and private-suite availability.</p>
+        <div class="d-flex gap-3 mt-3">
+          <input type="email" class="newsletter-input flex-grow-1" placeholder="Your email address" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[cC][oO][mM]" title="Please enter a valid email address ending with .com (e.g. user@example.com)">
+          <button class="btn btn-gold" onclick="var inp=this.previousElementSibling;var e=(inp?inp.value:'').trim();if(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/i.test(e)){window.location.href='404.html';}else{if(inp){inp.style.borderBottomColor='#ef4444';inp.focus();}}" aria-label="Subscribe to newsletter"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between">
+      <div>© 2026 Stackly Hotels. All rights reserved.</div>
+      <div><a href="404.html" class="me-3">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// HERO AUTO SLIDESHOW WITH 4 HD LUXURY HOTEL BACKGROUND IMAGES
+const heroSlideData = [
+  {
+    eyebrow: "An Oceanfront Sanctuary of Quiet Luxury",
+    title: 'Where Coastal Elegance Meets <span class="script text-gold">Timeless Luxury</span>',
+    sub: "Immerse yourself in panoramic oceanfront vistas, Michelin-starred gastronomy, and private sanctuary villas crafted for those who seek extraordinary serenity."
+  },
+  {
+    eyebrow: "Architectural Isolation & Stillness",
+    title: 'Pure Serenity Overlooking the <span class="script text-gold">Horizon</span>',
+    sub: "Triple-glazed acoustic glass, FSC teak acoustic dampening, and heated private saltwater plunge pools created for deep sleep and absolute rest."
+  },
+  {
+    eyebrow: "Michelin Haute Cuisine & Rare Cellars",
+    title: 'Elevating Gastronomy to Fine <span class="script text-gold">Artistry</span>',
+    sub: "7-Course coastal French tasting menus curated by Executive Chef Antoine Vance, paired with 1,800+ rare vintages from our subterranean vaults."
+  },
+  {
+    eyebrow: "Bespoke Charters & Yacht Escapes",
+    title: 'Seamless Journeys & Sunset <span class="script text-gold">Adventures</span>',
+    sub: "Step aboard our private 65ft motor yacht Stackly II or land directly on our rooftop helipad with 12-minute airport clearance."
+  }
+];
+
+let currentSlideIdx = 0;
+let slideInterval = null;
+
+function goToHeroSlide(index) {
+  if (index === currentSlideIdx) return;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+
+  if (slides[currentSlideIdx]) slides[currentSlideIdx].classList.remove('active');
+  if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.remove('active');
+
+  currentSlideIdx = index;
+
+  if (slides[currentSlideIdx]) slides[currentSlideIdx].classList.add('active');
+  if (dots[currentSlideIdx]) dots[currentSlideIdx].classList.add('active');
+
+  // FAST text transition
+  const data = heroSlideData[currentSlideIdx];
+  const eyebrowEl = document.getElementById('heroEyebrow');
+  const titleEl = document.getElementById('heroTitle');
+  const subEl = document.getElementById('heroSub');
+
+  if (eyebrowEl) eyebrowEl.innerHTML = data.eyebrow;
+  if (titleEl) titleEl.innerHTML = data.title;
+  if (subEl) subEl.innerHTML = data.sub;
+
+  gsap.fromTo([eyebrowEl, titleEl, subEl], {opacity:0.3, y:8}, {opacity:1, y:0, duration:0.3, ease:'power2.out'});
+
+  resetHeroSlideshowTimer();
+}
+
+function startHeroSlideshow() {
+  slideInterval = setInterval(() => {
+    let nextIdx = (currentSlideIdx + 1) % heroSlideData.length;
+    goToHeroSlide(nextIdx);
+  }, 5000);
+}
+
+function resetHeroSlideshowTimer() {
+  if (slideInterval) clearInterval(slideInterval);
+  startHeroSlideshow();
+}
+
+// FAST PRELOADER HIDE & IMMEDIATE HERO SHOW
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    preloader.style.opacity = '0';
+    setTimeout(() => { preloader.style.display = 'none'; }, 200);
+  }
+
+  startHeroSlideshow();
+});
+
+// UNIQUE FAST LOGO PRELOADER TRIGGER
+function triggerFastLogoPreloader(targetUrl) {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) {
+    window.location.href = targetUrl || 'index.html';
+    return;
+  }
+  
+  const fill = preloader.querySelector('.pl-bar-fill');
+  if (fill) {
+    fill.style.animation = 'none';
+    fill.offsetHeight;
+    fill.style.animation = 'fastGoldSweep 0.45s cubic-bezier(.22,1,.36,1) forwards';
+  }
+  
+  preloader.classList.remove('preloader-hidden');
+  preloader.style.opacity = '1';
+  preloader.style.visibility = 'visible';
+  
+  setTimeout(() => {
+    window.location.href = targetUrl || 'index.html';
+  }, 450);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const logoElements = document.querySelectorAll('.navbar-brand, .brand-logo-img, .topbar-logo, .mobile-menu-logo, .footer-logo-img');
+  logoElements.forEach(el => {
+    el.addEventListener('click', (e) => {
+      const anchor = el.closest('a') || (el.tagName === 'A' ? el : null);
+      if (anchor) {
+        e.preventDefault();
+        const targetUrl = anchor.getAttribute('href') || 'index.html';
+        triggerFastLogoPreloader(targetUrl);
+      }
+    });
+  });
+});
+
+// FAST PRELOADER HIDE & IMMEDIATE HERO SHOW
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('preloader-hidden');
+    }, 350);
+  }
+
+  startHeroSlideshow();
+});
+
+// NAVBAR SCROLL ACCENT
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+});
+
+// GENERIC REVEALS WITH GSAP SCROLLTRIGGER
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el, {opacity:0, y:40}, {
+    opacity:1, y:0, duration:0.9, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}
+  });
+});
+
+// STAT COUNTERS WITH GSAP SCROLLTRIGGER
+function animateCounter(el) {
+  const target = parseFloat(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  let obj = {val: 0};
+  gsap.to(obj, {
+    val: target, duration: 2.2, ease: 'power3.out',
+    onUpdate: () => {
+      el.innerHTML = Math.floor(obj.val).toLocaleString('en-US') + '<span class="stat-count-suffix">' + suffix + '</span>';
+    },
+    onComplete: () => {
+      el.innerHTML = target.toLocaleString('en-US') + '<span class="stat-count-suffix">' + suffix + '</span>';
+    }
+  });
+}
+document.querySelectorAll('[data-count]').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 90%',
+    once: true,
+    onEnter: () => animateCounter(el)
+  });
+});
+
+// HOMEPAGE SUITE FILTER FUNCTION
+function filterHomeRooms(cat, btn) {
+  const activeBtn = btn || (event ? (event.currentTarget || event.target) : null);
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (activeBtn) activeBtn.classList.add('active');
+
+  document.querySelectorAll('.h-room-item').forEach(item => {
+    const itemCat = item.getAttribute('data-category');
+    if (cat === 'all' || itemCat === cat) {
+      gsap.to(item, {opacity:1, scale:1, duration:0.4, display:'block'});
+    } else {
+      gsap.to(item, {opacity:0, scale:0.95, duration:0.3, display:'none'});
+    }
+  });
+}
+
+// BOOKING WIDGET POD AVAILABILITY CHECK & 404 REDIRECT
+function checkPodAvailability(form) {
+  const checkIn = form.querySelector('#widgetCheckIn');
+  const checkOut = form.querySelector('#widgetCheckOut');
+  let isValid = true;
+
+  if (checkIn && !checkIn.value) {
+    checkIn.style.borderColor = '#ef4444';
+    checkIn.style.boxShadow = '0 0 0 2px rgba(239,68,68,0.25)';
+    if (isValid) checkIn.focus();
+    isValid = false;
+  } else if (checkIn) {
+    checkIn.style.borderColor = '';
+    checkIn.style.boxShadow = '';
+  }
+
+  if (checkOut && !checkOut.value) {
+    checkOut.style.borderColor = '#ef4444';
+    checkOut.style.boxShadow = '0 0 0 2px rgba(239,68,68,0.25)';
+    if (isValid) checkOut.focus();
+    isValid = false;
+  } else if (checkOut) {
+    checkOut.style.borderColor = '';
+    checkOut.style.boxShadow = '';
+  }
+
+  if (!isValid) return;
+
+  window.location.href = '404.html';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#widgetCheckIn, #widgetCheckOut').forEach(el => {
+    ['change', 'input'].forEach(evt => {
+      el.addEventListener(evt, () => {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      });
+    });
+  });
+});
+
+// FULL PAGE MOBILE HAMBURGER BODY SCROLL LOCK
+const navMenu = document.getElementById('navMenu');
+if (navMenu) {
+  navMenu.addEventListener('show.bs.collapse', () => {
+    document.documentElement.classList.add('mobile-menu-open');
+    document.body.classList.add('mobile-menu-open');
+  });
+  navMenu.addEventListener('hide.bs.collapse', () => {
+    document.documentElement.classList.remove('mobile-menu-open');
+    document.body.classList.remove('mobile-menu-open');
+  });
+}
+
+// BACK TO TOP
+document.getElementById('backToTop').addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+
+<script>
+function triggerCinematicHeroReveal() {
+  const heroContainer = document.querySelector('.hero, .page-banner');
+  if (heroContainer) {
+    heroContainer.classList.remove('hero-cinematic-active');
+    setTimeout(() => {
+      heroContainer.classList.add('hero-cinematic-active');
+    }, 180);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', triggerCinematicHeroReveal);
+window.addEventListener('load', triggerCinematicHeroReveal);
+</script>
+
+</body>
+</html>

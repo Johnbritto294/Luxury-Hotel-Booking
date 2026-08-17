@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard & Management Portal — Stackly Luxury Hotel</title>
+<link rel="icon" type="image/webp" href="logo_matching_light.webp">
+<meta name="description" content="Stackly Luxury Hotel Management Dashboard and Resident Guest Portal.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-navy: #0B132B;
+  --navy-light: #1C2541;
+  --navy-dark: #070B19;
+  --accent-gold: #D4AF6A;
+  --gold-light: #E5C378;
+  --bg-ivory: #FAF8F5;
+  --bg-white: #FFFFFF;
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --line: rgba(212,175,106,0.35);
+  --shadow-light: 0 10px 30px rgba(11,19,43,0.06);
+  --shadow-hover: 0 20px 45px rgba(11,19,43,0.22);
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg-ivory);
+  color: var(--text-dark);
+  font-family: 'Manrope', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+::selection { background: var(--accent-gold); color: var(--primary-navy); }
+
+h1,h2,h3,h4,h5,.display-font {
+  font-family: 'Bodoni Moda', serif;
+  color: var(--primary-navy);
+  font-weight: 600;
+}
+
+/* LAYOUT CONTAINER */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: var(--primary-navy) !important;
+  color: var(--bg-ivory);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(.19,1,.22,1);
+  z-index: 1040;
+  border-right: 1px solid var(--line);
+}
+@media (min-width: 992px) {
+  .sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+  }
+}
+.sidebar-header {
+  padding: 20px;
+  background: var(--primary-navy) !important;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1045;
+}
+.sidebar-logo {
+  height: 40px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+}
+.sidebar-nav {
+  padding: 20px 0;
+  list-style: none;
+  margin: 0;
+  flex-grow: 1;
+}
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  color: rgba(250,249,245,0.85);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.nav-item-link:hover, .nav-item-link.active {
+  color: var(--accent-gold);
+  background: rgba(212,175,106,0.15);
+  border-left-color: var(--accent-gold);
+  transform: translateX(4px);
+  box-shadow: inset 0 0 20px rgba(212,175,106,0.08);
+}
+.nav-item-link i {
+  width: 24px;
+  font-size: 1rem;
+  color: var(--accent-gold);
+}
+.nav-item-link.logout-link {
+  justify-content: flex-start;
+  gap: 10px;
+  color: #f08c8c;
+  border-top: 1px solid rgba(212,175,106,0.15);
+}
+.nav-item-link.logout-link:hover {
+  color: #fff;
+  background: rgba(220,53,69,0.25);
+  border-left-color: #f08c8c;
+  transform: translateX(4px);
+}
+
+/* STABLE & STICKY TOP NAVBAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 75px;
+  background: var(--primary-navy);
+  border-bottom: 1px solid var(--line);
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.topbar-logo {
+  height: 38px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  overflow: visible !important;
+  display: block !important;
+}
+@media (min-width: 992px) {
+  .topbar-logo {
+    display: none !important;
+  }
+}
+.sidebar-toggle-btn {
+  background: rgba(212,175,106,0.15);
+  border: 1px solid var(--line);
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+  cursor: pointer;
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.sidebar-toggle-btn:hover {
+  background: var(--accent-gold);
+  color: var(--primary-navy);
+}
+.search-input-group {
+  position: relative;
+  width: 320px;
+}
+.search-input-group input {
+  background: var(--bg-ivory);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 18px 9px 42px;
+  font-size: 0.85rem;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+.search-input-group input:focus {
+  outline: none;
+  background: var(--bg-white);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212,175,106,0.25);
+}
+.search-input-group i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-gold);
+}
+
+/* ROLE TOGGLE SWITCH */
+.role-toggle-container {
+  background: rgba(10, 43, 37, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+}
+.role-toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(250,249,245,0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.role-toggle-btn.active {
+  background: var(--accent-gold);
+  color: var(--primary-navy);
+  box-shadow: 0 4px 12px rgba(212,175,106,0.3);
+}
+
+/* USER PROFILE TOP BAR */
+.user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-gold);
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* TAB PANELS */
+.tab-panel {
+  animation: fadeInSlide 0.45s cubic-bezier(.19,1,.22,1);
+}
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--accent-gold));
+  color: var(--primary-navy);
+  border: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 18px rgba(212,175,106,0.3);
+}
+.btn-gold:hover {
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  box-shadow: 0 10px 25px rgba(11,19,43,0.3);
+  transform: translateY(-2px);
+}
+.btn-outline-navy {
+  border: 1px solid var(--primary-navy);
+  color: var(--primary-navy);
+  font-weight: 700;
+  background: transparent;
+  transition: all 0.35s ease;
+}
+.btn-outline-navy:hover {
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  border-color: var(--primary-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(11,19,43,0.15);
+}
+
+/* COUNTER CARDS WITH VIBRANT GRADIENTS & HOVER GLOW */
+.stat-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 20px;
+  transition: all 0.35s cubic-bezier(.19,1,.22,1);
+  box-shadow: var(--shadow-light);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--accent-gold);
+  box-shadow: 0 20px 40px rgba(11,19,43,0.18), 0 0 20px rgba(212,175,106,0.2);
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.stat-card:hover::after {
+  opacity: 1;
+}
+.stat-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(212,175,106,0.2), rgba(11,19,43,0.1));
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  transition: all 0.35s ease;
+  border: 1px solid rgba(212,175,106,0.3);
+}
+.stat-card:hover .stat-icon-wrapper {
+  transform: scale(1.15) rotate(6deg);
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  box-shadow: 0 6px 18px rgba(11,19,43,0.3);
+}
+.stat-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.stat-number {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  line-height: 1;
+}
+.stat-view-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 14px;
+  background: var(--bg-ivory);
+  border: 1px solid var(--line);
+  color: var(--primary-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.stat-view-btn:hover {
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  border-color: var(--primary-navy);
+}
+
+/* CONTENT CARDS */
+.dashboard-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--shadow-light);
+  height: 100%;
+  transition: all 0.35s ease;
+}
+.dashboard-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(212,175,106,0.6);
+}
+.dashboard-card-title {
+  font-size: 1.25rem;
+  color: var(--primary-navy);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* RECENT ENQUIRIES LIST */
+.enquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.enquiry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-ivory);
+  transition: all 0.3s ease;
+}
+.enquiry-item:hover {
+  background: var(--bg-white);
+  border-color: var(--accent-gold);
+  transform: translateX(6px);
+  box-shadow: 0 8px 20px rgba(11,19,43,0.08);
+}
+.enquiry-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.enquiry-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-gold);
+}
+.enquiry-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 2px;
+}
+.enquiry-tag {
+  display: inline-block;
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ROOMS CATALOG SHOWCASE CARDS */
+.room-thumb-card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  box-shadow: var(--shadow-light);
+  position: relative;
+  height: 100%;
+}
+.room-thumb-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-hover);
+}
+.room-thumb-img {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.room-thumb-card:hover .room-thumb-img {
+  transform: scale(1.08);
+}
+.room-thumb-body {
+  padding: 18px;
+}
+.room-number-tag {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+.room-type-tag {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.room-price-badge {
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* COLORFUL HOVER FEATURE PODS */
+.feature-pod {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.35s cubic-bezier(.19,1,.22,1);
+  height: 100%;
+  box-shadow: 0 6px 18px rgba(11,19,43,0.04);
+}
+.feature-pod:hover {
+  background: var(--bg-white);
+  border-color: var(--accent-gold);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(11,19,43,0.12), 0 0 15px rgba(212,175,106,0.2);
+}
+.pod-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  transition: all 0.35s ease;
+}
+.feature-pod:hover .pod-icon-box {
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* BOOKING & PAYMENTS TABLE */
+.table-dashboard {
+  width: 100%;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+.table-dashboard th {
+  background: var(--primary-navy);
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 16px;
+  font-weight: 700;
+}
+.table-dashboard td {
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-white);
+  transition: background 0.25s ease;
+}
+.table-dashboard tr:hover td {
+  background: rgba(212,175,106,0.08);
+}
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.status-received { background: #28a745; color: #ffffff; }
+.status-pending { background: #ffc107; color: #1e2925; }
+.status-processing { background: #17a2b8; color: #ffffff; }
+
+/* DIGITAL KEY GUEST VIEW CARDS WITH HIGH CONTRAST GOLD BUTTON */
+.guest-key-card {
+  background: linear-gradient(135deg, #0B132B 0%, #070B19 100%);
+  border: 1px solid var(--accent-gold);
+  border-radius: 16px;
+  padding: 34px 28px;
+  color: var(--bg-white);
+  box-shadow: 0 25px 50px rgba(11,19,43,0.35), 0 0 25px rgba(212,175,106,0.15);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.key-icon-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(212,175,106,0.15);
+  border: 2px solid var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(212,175,106,0.3);
+}
+.key-icon-circle.unlocked {
+  background: #28a745;
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 35px rgba(40,167,69,0.7);
+}
+.btn-unlock-gold {
+  background: linear-gradient(135deg, #e2c286, #D4AF6A);
+  color: var(--primary-navy) !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  border: none;
+  box-shadow: 0 10px 25px rgba(212,175,106,0.4);
+  transition: all 0.35s ease;
+}
+.btn-unlock-gold:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(212,175,106,0.6);
+  background: var(--bg-white);
+  color: var(--primary-navy) !important;
+}
+
+/* RESPONSIVE BREAKPOINTS & MOBILE OVERLAY */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 43, 37, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1035;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(.19,1,.22,1);
+}
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* MOBILE EXPANDABLE SEARCH BAR */
+.mobile-search-bar {
+  background: var(--navy-light);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: none;
+  position: sticky;
+  top: 64px;
+  z-index: 1029;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.mobile-search-bar.show {
+  display: block;
+  animation: fadeInSlideDown 0.3s cubic-bezier(.19,1,.22,1);
+}
+@keyframes fadeInSlideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mobile-search-btn {
+  display: none;
+  background: rgba(212,175,106,0.15);
+  border: 1px solid var(--line);
+  color: var(--accent-gold);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mobile-search-btn:hover {
+  background: var(--accent-gold);
+  color: var(--primary-navy);
+}
+
+/* TOUCH-FRIENDLY TABLE SCROLLBARS */
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) rgba(11,19,43,0.1);
+}
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+.table-responsive::-webkit-scrollbar-track {
+  background: rgba(11,19,43,0.05);
+  border-radius: 4px;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border-radius: 4px;
+}
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    z-index: 1045;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  }
+  .sidebar.show {
+    left: 0;
+  }
+  .sidebar-toggle-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 4px !important;
+    border: 1px solid var(--accent-gold) !important;
+    background: rgba(212, 175, 106, 0.15) !important;
+    color: var(--accent-gold) !important;
+    box-shadow: 0 2px 8px rgba(11, 19, 43, 0.3) !important;
+  }
+  .sidebar-toggle-btn:hover,
+  .sidebar-toggle-btn:focus {
+    background: var(--accent-gold) !important;
+    color: var(--primary-navy) !important;
+  }
+  .topbar {
+    padding: 0 16px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+    background: var(--primary-navy) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .topbar-logo {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    width: auto !important;
+    max-width: 140px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: center !important;
+    transform: none !important;
+  }
+  .search-input-group {
+    width: 180px;
+  }
+  .role-toggle-btn {
+    padding: 5px 12px;
+    font-size: 0.72rem;
+  }
+  .main-content {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-header-responsive {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .section-header-responsive > button,
+  .section-header-responsive > a,
+  .section-header-responsive > div:last-child {
+    width: 100%;
+  }
+  .chart-container-responsive {
+    height: 165px !important;
+  }
+  .room-thumb-img {
+    height: 135px;
+  }
+  .enquiry-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .enquiry-item .btn-msg-view,
+  .enquiry-item button {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+    height: 65px;
+  }
+  .mobile-search-btn {
+    display: flex;
+  }
+  .search-input-group {
+    display: none;
+  }
+  .user-profile-badge {
+    gap: 6px;
+  }
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .role-toggle-container {
+    padding: 2px;
+  }
+  .role-toggle-btn {
+    padding: 5px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+  }
+  .main-content {
+    padding: 16px 12px !important;
+  }
+  .stat-card {
+    padding: 14px 10px !important;
+  }
+  .stat-number {
+    font-size: 1.55rem !important;
+  }
+  .stat-title {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.5px !important;
+  }
+  .stat-icon-wrapper {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1rem !important;
+    margin-bottom: 8px !important;
+  }
+  .guest-key-card {
+    padding: 22px 14px;
+  }
+  .key-icon-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+  }
+  .dashboard-card {
+    padding: 16px 12px;
+  }
+  .dashboard-card-title {
+    font-size: 1.05rem !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .table-dashboard th, .table-dashboard td {
+    padding: 10px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .feature-pod {
+    padding: 14px 10px;
+  }
+  .pod-icon-box {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--primary-navy, #0B132B);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  opacity:1;visibility:visible;
+  transition:opacity 0.35s cubic-bezier(.19,1,.22,1), visibility 0.35s ease;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#preloader.preloader-hidden{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+.preloader-luxury-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+
+.preloader-crest-wrapper{
+  position:relative;width:76px;height:76px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.preloader-crest-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px dashed #D4AF6A;
+  animation:crestSpinClockwise 12s linear infinite;
+}
+
+.preloader-crest-ring-inner{
+  position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(229,195,120,0.4);
+  animation:crestSpinCounter 8s linear infinite;
+}
+
+@keyframes crestSpinClockwise{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes crestSpinCounter{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+
+.preloader-crest-icon{
+  font-size:1.6rem;color:#D4AF6A;position:relative;z-index:2;
+  filter:drop-shadow(0 0 12px rgba(212,175,106,0.7));
+  animation:crestPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes crestPulse{
+  0%{transform:scale(0.95);opacity:0.85;}
+  100%{transform:scale(1.1);opacity:1;filter:drop-shadow(0 0 20px rgba(229,195,120,0.95));}
+}
+
+.pl-logo-img{
+  height:52px;width:auto;max-width:220px;object-fit:contain;display:block;
+  margin-bottom:18px;filter:drop-shadow(0 4px 15px rgba(0,0,0,0.4));
+}
+
+.pl-bar{
+  width:200px;height:3px;background:rgba(255,255,255,0.12);
+  border-radius:3px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.pl-bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0%;
+  background:linear-gradient(90deg, #D4AF6A, #E5C378, #FFFFFF);
+  border-radius:3px;box-shadow:0 0 12px rgba(212,175,106,0.9);
+  animation:fastGoldSweep 0.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes fastGoldSweep{
+  0%{width:0%;}
+  50%{width:70%;}
+  100%{width:100%;}
+}
+
+.preloader-tagline{
+  font-family:'Bodoni Moda',serif;
+  font-size:0.72rem;letter-spacing:3px;color:#D4AF6A;
+  margin-top:14px;text-transform:uppercase;font-weight:600;opacity:0.9;
+}
+
+/* CINEMATIC HERO TEXT REVEAL SYSTEM */
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5 {
+  opacity: 0 !important;
+  transform: translateY(50px) scale(0.96);
+  filter: blur(12px);
+  will-change: transform, opacity, filter;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-cinematic-active .hero-reveal-1 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.15s !important;
+}
+
+.hero-cinematic-active .hero-reveal-2 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.35s !important;
+}
+
+.hero-cinematic-active .hero-reveal-3 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.55s !important;
+}
+
+.hero-cinematic-active .hero-reveal-4 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.75s !important;
+}
+
+.hero-cinematic-active .hero-reveal-5 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.95s !important;
+}
+
+</style>
+</head>
+<body>
+<div id="preloader">
+  <div class="preloader-luxury-box">
+    <div class="preloader-crest-wrapper">
+      <div class="preloader-crest-ring"></div>
+      <div class="preloader-crest-ring-inner"></div>
+      <div class="preloader-crest-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+    </div>
+    <img src="logo_matching_light.webp" alt="Stackly Luxury Hotel" class="pl-logo-img">
+    <div class="pl-bar">
+      <div class="pl-bar-fill"></div>
+    </div>
+    <div class="preloader-tagline">STAY AT STACKLY • SALEM</div>
+  </div>
+</div>
+
+<div class="app-container">
+
+  <!-- SIDEBAR BACKDROP OVERLAY FOR MOBILE -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+  
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html">
+        <img src="logo_matching_light.webp" alt="Stackly Logo" class="sidebar-logo">
+      </a>
+      <button class="btn text-white p-0 d-lg-none" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- STAFF NAV MENU -->
+    <ul class="sidebar-nav" id="staffNav">
+      <li><a class="nav-item-link active" id="link_dashMain" onclick="switchTab('dashMain')"><i class="fa-solid fa-chart-line"></i> Dashboard <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashRooms" onclick="switchTab('dashRooms')"><i class="fa-solid fa-bed"></i> Rooms Available <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashCheckouts" onclick="switchTab('dashCheckouts')"><i class="fa-solid fa-right-from-bracket"></i> Checkouts <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashEnquiries" onclick="switchTab('dashEnquiries')"><i class="fa-solid fa-comments"></i> Enquiries <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashPayments" onclick="switchTab('dashPayments')"><i class="fa-solid fa-credit-card"></i> Payments <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashReports" onclick="switchTab('dashReports')"><i class="fa-solid fa-chart-pie"></i> Reports <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashAgents" onclick="switchTab('dashAgents')"><i class="fa-solid fa-user-shield"></i> Agents <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_dashSettings" onclick="switchTab('dashSettings')"><i class="fa-solid fa-gear"></i> Settings <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link logout-link" href="login.html" onclick="sessionStorage.clear();" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+
+    <!-- GUEST NAV MENU -->
+    <ul class="sidebar-nav d-none" id="guestNav">
+      <li><a class="nav-item-link active" id="link_guestKey" onclick="switchTab('guestKey')"><i class="fa-solid fa-key"></i> Digital Suite Key <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_guestButler" onclick="switchTab('guestButler')"><i class="fa-solid fa-bell-concierge"></i> Butler Service <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_guestDining" onclick="switchTab('guestDining')"><i class="fa-solid fa-utensils"></i> In-Room Dining <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_guestSpa" onclick="switchTab('guestSpa')"><i class="fa-solid fa-spa"></i> Hydrotherapy Spa <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_guestBilling" onclick="switchTab('guestBilling')"><i class="fa-solid fa-receipt"></i> Folio & Charges <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link" id="link_guestSettings" onclick="switchTab('guestSettings')"><i class="fa-solid fa-gear"></i> Stay Preferences <i class="fa-solid fa-chevron-right style-arrow"></i></a></li>
+      <li><a class="nav-item-link logout-link" href="login.html" onclick="sessionStorage.clear();" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+
+    <div class="p-3 border-top border-secondary border-opacity-25 mt-auto text-center">
+      <a href="index.html" class="btn btn-outline-light btn-sm w-100"><i class="fa-solid fa-globe me-2"></i>Return to Hotel Web</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT COLUMN -->
+  <div class="d-flex flex-column flex-grow-1 min-vh-100">
+    
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Toggle Sidebar Menu"><i class="fa-solid fa-bars"></i></button>
+        <a href="index.html" class="d-flex align-items-center text-decoration-none ms-1">
+          <img src="logo_matching_light.webp" alt="Stackly Logo" class="topbar-logo">
+        </a>
+      </div>
+
+      <!-- USER PROFILE -->
+      <div class="d-flex align-items-center">
+        <!-- PROFILE BADGE -->
+        <div class="user-profile-badge">
+          <img src="images/hotel_img_f2c1d87da5.webp" alt="User Profile" class="user-avatar" id="userAvatarImg">
+          <div class="d-none d-md-block">
+            <div class="font-weight-bold" style="font-size:0.85rem;color:var(--bg-ivory);" id="userNameTxt">Madison Alley</div>
+            <div style="font-size:0.7rem;color:var(--accent-gold);font-weight:700;" id="userRoleTxt">Staff Manager</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- ==================== STAFF TABS ==================== -->
+      
+      <!-- TAB 1: DASHBOARD MAIN -->
+      <div id="tab_dashMain" class="tab-panel">
+        
+        <!-- COUNTER CARDS ROW -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-2 col-md-4 col-6">
+            <div class="stat-card">
+              <div>
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-bed"></i></div>
+                <div class="stat-title">Available Rooms</div>
+                <div class="stat-number" data-target="35">0</div>
+              </div>
+              <a href="#" class="stat-view-btn" onclick="window.location.href='404.html';">View Details</a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6">
+            <div class="stat-card">
+              <div>
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-right-from-bracket"></i></div>
+                <div class="stat-title">Today Checkout</div>
+                <div class="stat-number" data-target="8">0</div>
+              </div>
+              <a href="#" class="stat-view-btn" onclick="window.location.href='404.html';">View Details</a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6">
+            <div class="stat-card">
+              <div>
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-ban"></i></div>
+                <div class="stat-title">Cancellations</div>
+                <div class="stat-number" data-target="12">0</div>
+              </div>
+              <a href="#" class="stat-view-btn" onclick="window.location.href='404.html';">View Details</a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6">
+            <div class="stat-card">
+              <div>
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-comments"></i></div>
+                <div class="stat-title">Enquiries</div>
+                <div class="stat-number" data-target="82">0</div>
+              </div>
+              <a href="#" class="stat-view-btn" onclick="window.location.href='404.html';">View Details</a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-12">
+            <div class="stat-card">
+              <div>
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-credit-card"></i></div>
+                <div class="stat-title">Pending Payments</div>
+                <div class="stat-number" data-target="7">0</div>
+              </div>
+              <a href="#" class="stat-view-btn" onclick="window.location.href='404.html';">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ENQUIRIES & BOOKING STATUS CHART ROW -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-5">
+            <div class="dashboard-card">
+              <div class="dashboard-card-title">
+                <span>Recent Enquiries</span>
+                <a href="#" style="font-size:0.75rem;color:var(--accent-gold);" onclick="window.location.href='404.html';">View All</a>
+              </div>
+              <div class="enquiry-list">
+                <div class="enquiry-item">
+                  <div class="enquiry-user">
+                    <img src="images/hotel_img_b711985631.webp" alt="Micheal M" class="enquiry-avatar">
+                    <div>
+                      <div class="enquiry-name">Micheal M.</div>
+                      <span class="enquiry-tag">ROOM INQUIRY</span>
+                    </div>
+                  </div>
+                  <a href="#" class="btn-msg-view" onclick="window.location.href='404.html';">View Message</a>
+                </div>
+
+                <div class="enquiry-item">
+                  <div class="enquiry-user">
+                    <img src="images/hotel_img_e8dd8eab2e.webp" alt="Peterson K" class="enquiry-avatar">
+                    <div>
+                      <div class="enquiry-name">Peterson K.</div>
+                      <span class="enquiry-tag">AMENITIES</span>
+                    </div>
+                  </div>
+                  <a href="#" class="btn-msg-view" onclick="window.location.href='404.html';">View Message</a>
+                </div>
+
+                <div class="enquiry-item">
+                  <div class="enquiry-user">
+                    <img src="images/hotel_img_d88f12ee07.webp" alt="Johnson T" class="enquiry-avatar">
+                    <div>
+                      <div class="enquiry-name">Johnson T.</div>
+                      <span class="enquiry-tag">HOUSEKEEPING</span>
+                    </div>
+                  </div>
+                  <a href="#" class="btn-msg-view" onclick="window.location.href='404.html';">View Message</a>
+                </div>
+
+                <div class="enquiry-item">
+                  <div class="enquiry-user">
+                    <img src="images/hotel_img_027a7f1822.webp" alt="Albert O" class="enquiry-avatar">
+                    <div>
+                      <div class="enquiry-name">Albert O.</div>
+                      <span class="enquiry-tag">SOMMELIER</span>
+                    </div>
+                  </div>
+                  <a href="#" class="btn-msg-view" onclick="window.location.href='404.html';">View Message</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="dashboard-card">
+              <div class="dashboard-card-title">
+                <span>Booking Status</span>
+                <div style="font-size:0.78rem;color:var(--text-muted);">
+                  <span class="me-3"><i class="fa-solid fa-circle text-navy me-1"></i> Bookings</span>
+                  <span><i class="fa-solid fa-circle text-gold me-1"></i> Enquiries</span>
+                </div>
+              </div>
+
+              <div style="position:relative; width:100%; height:240px;" class="chart-container-responsive">
+                <svg viewBox="0 0 600 200" style="width:100%; height:100%;">
+                  <defs>
+                    <linearGradient id="gradNavy" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0B132B" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#0B132B" stop-opacity="0.05"/>
+                    </linearGradient>
+                    <linearGradient id="gradGold" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#D4AF6A" stop-opacity="0.05"/>
+                    </linearGradient>
+                  </defs>
+
+                  <path d="M 0 160 Q 60 80 120 130 T 240 60 T 360 140 T 480 50 T 600 120 L 600 200 L 0 200 Z" fill="url(#gradGold)"/>
+                  <path d="M 0 140 Q 60 110 120 70 T 240 120 T 360 80 T 480 110 T 600 70 L 600 200 L 0 200 Z" fill="url(#gradNavy)"/>
+                </svg>
+
+                <div class="d-flex justify-content-between text-muted" style="font-size:0.72rem; margin-top:6px;">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AVAILABLE ROOMS SHOWCASE -->
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>Available Rooms</span>
+            <a href="rooms.html" class="btn btn-gold btn-sm">View Full Rooms Catalog</a>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_ccf68ef746.webp" alt="Room 301" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.301</div>
+                  <div class="room-type-tag">A/C King</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$320/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_6bb9956410.webp" alt="Room 105" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.105</div>
+                  <div class="room-type-tag">A/C Queen</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$540/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_e00c512c6a.webp" alt="Room 402" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.402</div>
+                  <div class="room-type-tag">A/C Double</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$680/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_85508749d7.webp" alt="Room 261" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.261</div>
+                  <div class="room-type-tag">A/C King</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$890/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_5b298357fe.webp" alt="Room 321" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.321</div>
+                  <div class="room-type-tag">A/C King</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$1,250/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_0b70e0f5b5.webp" alt="Room 501" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag"># No.501</div>
+                  <div class="room-type-tag">Royal Villa</div>
+                  <span class="room-price-badge mt-2 d-inline-block">$2,100/day</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE HOUSEKEEPING & TASK BOARD -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>Live Housekeeping & Amenities Task Board</span>
+            <span class="badge bg-primary">4 Active Tasks</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-pod">
+                <div class="d-flex justify-content-between mb-2">
+                  <strong style="color:var(--primary-navy);">Ocean Villa #402</strong>
+                  <span class="badge bg-warning text-dark">High Priority</span>
+                </div>
+                <p class="text-muted mb-2" style="font-size:0.82rem;">Egyptian cotton linen refresh & heated plunge pool chemical test.</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Assign Butler</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-pod">
+                <div class="d-flex justify-content-between mb-2">
+                  <strong style="color:var(--primary-navy);">Suite #105</strong>
+                  <span class="badge bg-success">In Progress</span>
+                </div>
+                <p class="text-muted mb-2" style="font-size:0.82rem;">Sommelier vintage champagne welcome tray setup.</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Verify Status</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-pod">
+                <div class="d-flex justify-content-between mb-2">
+                  <strong style="color:var(--primary-navy);">Helipad H-1</strong>
+                  <span class="badge bg-info text-white">Scheduled</span>
+                </div>
+                <p class="text-muted mb-2" style="font-size:0.82rem;">Maybach escort clearance for VIP helicopter arrival at 3:00 PM.</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Clear Escort</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-pod">
+                <div class="d-flex justify-content-between mb-2">
+                  <strong style="color:var(--primary-navy);">Penthouse #501</strong>
+                  <span class="badge bg-secondary">Routine</span>
+                </div>
+                <p class="text-muted mb-2" style="font-size:0.82rem;">Bang & Olufsen spatial audio acoustic calibration.</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Complete Task</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: ROOMS AVAILABLE -->
+      <div id="tab_dashRooms" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Available Rooms Inventory</h2>
+            <p class="text-muted mb-0">Live real-time suite occupancy & housekeeping status.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-plus me-1"></i> Add New Room</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-bed"></i></div>
+              <div class="stat-title">Total Capacity</div>
+              <div class="stat-number" data-target="120">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-title">Ready For Check-In</div>
+              <div class="stat-number" data-target="35">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-user-check"></i></div>
+              <div class="stat-title">Currently Occupied</div>
+              <div class="stat-number" data-target="77">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-broom"></i></div>
+              <div class="stat-title">In Housekeeping</div>
+              <div class="stat-number" data-target="8">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>Suite Inventory Catalog</span>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-navy active" onclick="window.location.href='404.html';">All Suites</button>
+              <button class="btn btn-outline-navy" onclick="window.location.href='404.html';">Villas</button>
+              <button class="btn btn-outline-navy" onclick="window.location.href='404.html';">Penthouse</button>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-4 col-md-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_ccf68ef746.webp" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="room-number-tag">Suite #301</span>
+                    <span class="badge bg-success">Ready</span>
+                  </div>
+                  <div class="room-type-tag mt-1">Oceanfront Plunge Villa</div>
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="room-price-badge">$890 / Night</span>
+                    <button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Assign Guest</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_6bb9956410.webp" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <div class="room-number-tag">Suite #105</div>
+                  <span class="badge bg-success">Ready</span>
+                  <div class="room-type-tag mt-1">A/C Executive Suite</div>
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="room-price-badge">$540 / Night</span>
+                    <button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Assign Guest</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <div class="room-thumb-card">
+                <img src="images/hotel_img_e00c512c6a.webp" class="room-thumb-img">
+                <div class="room-thumb-body">
+                  <span class="room-number-tag">Villa #402</span>
+                  <span class="badge bg-warning text-dark">Housekeeping</span>
+                  <div class="room-type-tag mt-1">Presidential Plunge Villa</div>
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="room-price-badge">$1,850 / Night</span>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="window.location.href='404.html';">Inspect</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHECKOUTS -->
+      <div id="tab_dashCheckouts" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Today Checkouts Portal</h2>
+            <p class="text-muted mb-0">Manage guest key returns, minibar settlement, and departure logistics.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-bolt me-1"></i> Express All Checkouts</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-right-from-bracket"></i></div>
+              <div class="stat-title">Scheduled Today</div>
+              <div class="stat-number" data-target="8">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-title">Completed Checkouts</div>
+              <div class="stat-number" data-target="5">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-title">Pending Departures</div>
+              <div class="stat-number" data-target="3">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-car"></i></div>
+              <div class="stat-title">Maybach Escorts</div>
+              <div class="stat-number" data-target="6">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="table-responsive">
+            <table class="table table-dashboard align-middle">
+              <thead>
+                <tr>
+                  <th>Room #</th>
+                  <th>Guest Name</th>
+                  <th>Checkout Time</th>
+                  <th>Folio Total</th>
+                  <th>Key Card Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Suite #204</strong></td>
+                  <td>Sir Arthur Vance</td>
+                  <td>11:00 AM Today</td>
+                  <td class="text-gold font-weight-bold">$1,240.00</td>
+                  <td><span class="badge bg-success">Returned</span></td>
+                  <td><button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Finalize Checkout</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Villa #102</strong></td>
+                  <td>Lady Helena Sterling</td>
+                  <td>12:00 PM Today</td>
+                  <td class="text-gold font-weight-bold">$3,150.00</td>
+                  <td><span class="badge bg-warning text-dark">Pending</span></td>
+                  <td><button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Request Key</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ENQUIRIES -->
+      <div id="tab_dashEnquiries" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Guest Service Enquiries Inbox</h2>
+            <p class="text-muted mb-0">82 live requests for concierge, sommelier, and housekeeping.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-envelope-open me-1"></i> Mark All Read</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-comments"></i></div>
+              <div class="stat-title">Total Enquiries</div>
+              <div class="stat-number" data-target="82">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <div class="stat-title">Urgent VIP Requests</div>
+              <div class="stat-number" data-target="6">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-broom"></i></div>
+              <div class="stat-title">Housekeeping</div>
+              <div class="stat-number" data-target="34">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-wine-glass"></i></div>
+              <div class="stat-title">Sommelier & Dining</div>
+              <div class="stat-number" data-target="42">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="enquiry-list">
+            <div class="enquiry-item p-3">
+              <div class="enquiry-user">
+                <img src="images/hotel_img_b711985631.webp" class="enquiry-avatar">
+                <div>
+                  <div class="enquiry-name">Micheal M. — Villa #302</div>
+                  <span class="enquiry-tag">ROOM INQUIRY</span>
+                  <p class="mb-0 text-muted mt-1" style="font-size:0.85rem;">"Requesting late checkout until 2:00 PM tomorrow due to afternoon flight schedule."</p>
+                </div>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';">Approve Request</button>
+            </div>
+
+            <div class="enquiry-item p-3">
+              <div class="enquiry-user">
+                <img src="images/hotel_img_e8dd8eab2e.webp" class="enquiry-avatar">
+                <div>
+                  <div class="enquiry-name">Peterson K. — Suite #108</div>
+                  <span class="enquiry-tag">AMENITIES</span>
+                  <p class="mb-0 text-muted mt-1" style="font-size:0.85rem;">"Can we schedule a private Maybach airport transfer for 3 guests tomorrow at 9:00 AM?"</p>
+                </div>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';">Schedule Maybach</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PAYMENTS -->
+      <div id="tab_dashPayments" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Payments & Revenue Ledger</h2>
+            <p class="text-muted mb-0">Stripe & AMEX real-time transaction processing.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-download me-1"></i> Export Ledger PDF</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-dollar-sign"></i></div>
+              <div class="stat-title">Monthly Revenue</div>
+              <div class="stat-number" data-target="128450">$0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="stat-title">Pending Payments</div>
+              <div class="stat-number" data-target="7">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-arrow-rotate-left"></i></div>
+              <div class="stat-title">Refunded Folios</div>
+              <div class="stat-number" data-target="2">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-percent"></i></div>
+              <div class="stat-title">ADR Average Rate</div>
+              <div class="stat-number" data-target="820">$0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="table-responsive">
+            <table class="table table-dashboard align-middle">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Guest</th>
+                  <th>Amount</th>
+                  <th>Gateway</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#TXN-99841</td>
+                  <td>Mitchel Johnson</td>
+                  <td class="text-gold font-weight-bold">$2,850.00</td>
+                  <td>Stripe AMEX Black</td>
+                  <td>14.08.2026</td>
+                  <td><span class="status-badge status-received">Received</span></td>
+                </tr>
+                <tr>
+                  <td>#TXN-99842</td>
+                  <td>Eleanor Sterling</td>
+                  <td class="text-gold font-weight-bold">$1,850.00</td>
+                  <td>Apple Pay VIP</td>
+                  <td>13.08.2026</td>
+                  <td><span class="status-badge status-processing">Processing</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: REPORTS -->
+      <div id="tab_dashReports" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Occupancy & Financial Analytics</h2>
+            <p class="text-muted mb-0">RevPAR, occupancy percentages, and guest satisfaction metrics.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-chart-line me-1"></i> Generate Monthly Report</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-chart-simple"></i></div>
+              <div class="stat-title">Occupancy Rate</div>
+              <div class="stat-number" data-target="94">0%</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-coins"></i></div>
+              <div class="stat-title">RevPAR Index</div>
+              <div class="stat-number" data-target="640">$0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-star"></i></div>
+              <div class="stat-title">Guest Satisfaction</div>
+              <div class="stat-number" data-target="99">0%</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-repeat"></i></div>
+              <div class="stat-title">Repeat Resident Rate</div>
+              <div class="stat-number" data-target="68">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: AGENTS -->
+      <div id="tab_dashAgents" class="tab-panel d-none">
+        <div class="d-flex align-items-center justify-content-between mb-4 section-header-responsive">
+          <div>
+            <h2 class="mb-1">Butler Staff & Concierge Roster</h2>
+            <p class="text-muted mb-0">Active staff members, butler assignments, and shift schedules.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-user-plus me-1"></i> Add Butler Agent</button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-users"></i></div>
+              <div class="stat-title">Active Staff</div>
+              <div class="stat-number" data-target="14">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-user-check"></i></div>
+              <div class="stat-title">On Duty Now</div>
+              <div class="stat-number" data-target="8">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="stat-title">Security Officers</div>
+              <div class="stat-number" data-target="6">0</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-car"></i></div>
+              <div class="stat-title">VIP Valet Escorts</div>
+              <div class="stat-number" data-target="4">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card text-center p-4">
+              <img src="images/hotel_img_b711985631.webp" style="width:70px;height:70px;border-radius:50%;object-fit:cover;" class="mb-3 border border-gold border-2">
+              <h5 class="mb-1">Jean-Paul Vance</h5>
+              <span class="badge bg-success mb-2">Active Butler</span>
+              <p class="text-muted" style="font-size:0.85rem;">Assigned to: Presidential Villas #401 - #404</p>
+              <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Dispatch Butler</button>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="dashboard-card text-center p-4">
+              <img src="images/hotel_img_e8dd8eab2e.webp" style="width:70px;height:70px;border-radius:50%;object-fit:cover;" class="mb-3 border border-gold border-2">
+              <h5 class="mb-1">Helena Sterling</h5>
+              <span class="badge bg-success mb-2">Sommelier Specialist</span>
+              <p class="text-muted" style="font-size:0.85rem;">Assigned to: Granite Wine Vault</p>
+              <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Dispatch Sommelier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: SETTINGS -->
+      <div id="tab_dashSettings" class="tab-panel d-none">
+        <h2 class="mb-1">System Settings & API Configuration</h2>
+        <p class="text-muted mb-4">Manage room rates, automated messaging triggers, and property defaults.</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-server"></i></div>
+              <div class="stat-title">System Status</div>
+              <div class="stat-number" data-target="100">100%</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+              <div class="stat-title">Solar Microgrid</div>
+              <div class="stat-number" data-target="100">100%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card" style="max-width:700px;">
+          <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+            <div class="mb-3">
+              <label class="form-label font-weight-bold">Property Brand Name</label>
+              <input type="text" class="form-control" value="Stackly Luxury Hotel & Oceanfront Resort">
+            </div>
+            <div class="mb-3">
+              <label class="form-label font-weight-bold">Automated WhatsApp Concierge Trigger</label>
+              <select class="form-select">
+                <option selected>Enabled (Sends Maybach & Check-in instructions 24h prior)</option>
+                <option>Disabled</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold">Save System Configuration</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== GUEST TABS ==================== -->
+      
+      <!-- GUEST TAB 1: DIGITAL KEY -->
+      <div id="tab_guestKey" class="tab-panel d-none">
+        <div class="row g-4 mb-4">
+          <!-- Digital Key Card with High Contrast Champagne Gold Button -->
+          <div class="col-lg-5">
+            <div class="guest-key-card">
+              <div class="key-icon-circle" id="digitalKeyCircle">
+                <i class="fa-solid fa-key"></i>
+              </div>
+              <h3 style="color:var(--bg-white);" class="mb-1">Presidential Plunge Villa #402</h3>
+              <p style="color:rgba(250,249,245,0.85);font-size:0.88rem;" class="mb-4">Encrypted Bluetooth Room Access Enabled</p>
+              
+              <button class="btn btn-unlock-gold w-100 py-3 text-uppercase font-weight-bold" id="btnUnlockDoor" onclick="window.location.href='404.html';">
+                <i class="fa-solid fa-lock-open me-2"></i> TAP TO UNLOCK SUITE DOOR
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="dashboard-card">
+              <div class="dashboard-card-title">
+                <span>In-Suite Ambience & Climate Control</span>
+              </div>
+              <div class="mb-4">
+                <label class="form-label font-weight-bold">Suite Temperature (Current: <span id="tempValTxt">21</span>°C)</label>
+                <input type="range" class="form-range" min="18" max="26" value="21" id="tempRangeInput" oninput="document.getElementById('tempValTxt').textContent = this.value;" onchange="alert('Suite temperature adjusted to ' + this.value + '°C');">
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <button class="btn btn-outline-navy w-100 py-3 text-start" onclick="window.location.href='404.html';"><i class="fa-solid fa-sun text-gold me-2"></i> Sunset 2,700K Scene</button>
+                </div>
+                <div class="col-6">
+                  <button class="btn btn-outline-navy w-100 py-3 text-start" onclick="window.location.href='404.html';"><i class="fa-solid fa-volume-xmark text-gold me-2"></i> 0dB Acoustic Silence</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLORFUL IN-SUITE SMART CONTROLS GRID -->
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>In-Suite Smart Control Presets</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-3 col-6">
+              <div class="feature-pod text-center p-4">
+                <div class="pod-icon-box bg-success text-white mx-auto">
+                  <i class="fa-solid fa-water"></i>
+                </div>
+                <h6 class="mb-1" style="color:var(--primary-navy);">Private Plunge Soak</h6>
+                <p class="text-muted mb-3" style="font-size:0.8rem;">Set heated soak to 34°C</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Activate</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="feature-pod text-center p-4">
+                <div class="pod-icon-box bg-primary text-white mx-auto">
+                  <i class="fa-solid fa-sliders"></i>
+                </div>
+                <h6 class="mb-1" style="color:var(--primary-navy);">Motorized Silk Drapes</h6>
+                <p class="text-muted mb-3" style="font-size:0.8rem;">Open/close oceanfront curtains</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Toggle Drapes</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="feature-pod text-center p-4">
+                <div class="pod-icon-box bg-warning text-dark mx-auto">
+                  <i class="fa-solid fa-music"></i>
+                </div>
+                <h6 class="mb-1" style="color:var(--primary-navy);">B&O Spatial Audio</h6>
+                <p class="text-muted mb-3" style="font-size:0.8rem;">Coastal wave binaural sound</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Play Waves</button>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+              <div class="feature-pod text-center p-4">
+                <div class="pod-icon-box bg-danger text-white mx-auto">
+                  <i class="fa-solid fa-wind"></i>
+                </div>
+                <h6 class="mb-1" style="color:var(--primary-navy);">Aromatherapy Diffuser</h6>
+                <p class="text-muted mb-3" style="font-size:0.8rem;">White tea & sandalwood blend</p>
+                <button class="btn btn-outline-navy btn-sm w-100" onclick="window.location.href='404.html';">Start Diffuser</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW DIGITAL KEY PASS SHARING -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>VIP Guest Digital Key Sharing</span>
+            <span class="badge bg-success">Active Key Pass</span>
+          </div>
+          <p class="text-muted mb-3">Generate encrypted 24h temporary suite access passes for family members or private escorts.</p>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';"><i class="fa-solid fa-qrcode me-1"></i> Generate Temporary QR Key</button>
+        </div>
+      </div>
+
+      <!-- GUEST TAB 2: BUTLER SERVICE -->
+      <div id="tab_guestButler" class="tab-panel d-none">
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>Instant Butler Service</span>
+            <span class="badge bg-success">Butler Assigned: Jean-Paul</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem;" class="mb-3">Request bespoke suite services directly to your assigned personal butler.</p>
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <button class="btn btn-outline-navy w-100 text-start py-3" onclick="window.location.href='404.html';">
+                <i class="fa-solid fa-mattress-pillow text-gold me-2"></i> Extra Pillow Menu
+              </button>
+            </div>
+            <div class="col-md-6">
+              <button class="btn btn-outline-navy w-100 text-start py-3" onclick="window.location.href='404.html';">
+                <i class="fa-solid fa-wine-glass text-gold me-2"></i> Ice & Wine Service
+              </button>
+            </div>
+            <div class="col-md-6">
+              <button class="btn btn-outline-navy w-100 text-start py-3" onclick="window.location.href='404.html';">
+                <i class="fa-solid fa-car-side text-gold me-2"></i> Maybach Transfer
+              </button>
+            </div>
+            <div class="col-md-6">
+              <button class="btn btn-outline-navy w-100 text-start py-3" onclick="window.location.href='404.html';">
+                <i class="fa-solid fa-moon text-gold me-2"></i> Evening Turndown
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUEST TAB 3: IN-ROOM DINING -->
+      <div id="tab_guestDining" class="tab-panel d-none">
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>In-Room Michelin Fine Dining</span>
+            <span class="badge bg-warning text-dark">Order #8841 Preparing</span>
+          </div>
+          <div class="d-flex align-items-center gap-3 p-3 border border-line rounded mb-3">
+            <img src="images/hotel_img_48040b572b.webp" style="width:70px;height:70px;border-radius:6px;object-fit:cover;">
+            <div>
+              <h5 class="mb-1">L'Horizon Coastal Seafood Tasting Menu</h5>
+              <p class="mb-0 text-muted" style="font-size:0.85rem;">Prepared by Michelin Chef Antoine Vance. Estimated delivery: 15 mins</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>Gourmet In-Suite Menu Catalog</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="feature-pod d-flex align-items-center gap-3">
+                <img src="images/hotel_img_48040b572b.webp" style="width:70px;height:70px;border-radius:6px;object-fit:cover;">
+                <div class="flex-grow-1">
+                  <h6 class="mb-1">Ostra Regalis Royal Caviar</h6>
+                  <p class="text-gold font-weight-bold mb-1">$280</p>
+                  <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';">Add to Order</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-pod d-flex align-items-center gap-3">
+                <img src="images/hotel_img_48040b572b.webp" style="width:70px;height:70px;border-radius:6px;object-fit:cover;">
+                <div class="flex-grow-1">
+                  <h6 class="mb-1">A5 Wagyu Tenderloin Steak</h6>
+                  <p class="text-gold font-weight-bold mb-1">$320</p>
+                  <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';">Add to Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUEST TAB 4: HYDROTHERAPY SPA -->
+      <div id="tab_guestSpa" class="tab-panel d-none">
+        <div class="dashboard-card mb-4">
+          <div class="dashboard-card-title">
+            <span>Hydrotherapy Spa & Wellness</span>
+          </div>
+          <p class="text-muted mb-3">Book private mineral thermal baths and marine clay treatments.</p>
+          <button class="btn btn-gold" onclick="window.location.href='404.html';">Reserve Spa Session</button>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>Featured Spa Treatments</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="feature-pod">
+                <h6 class="mb-1" style="color:var(--primary-navy);">Deep-Sea Mineral Body Wrap</h6>
+                <p class="text-muted mb-2" style="font-size:0.85rem;">90-min rejuvenating marine minerals and thermal steam bath.</p>
+                <button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Book 90 Mins</button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-pod">
+                <h6 class="mb-1" style="color:var(--primary-navy);">Himalayan Salt Sauna Ritual</h6>
+                <p class="text-muted mb-2" style="font-size:0.85rem;">Private heated salt crystal chamber with eucalyptus aromatherapy.</p>
+                <button class="btn btn-outline-navy btn-sm" onclick="window.location.href='404.html';">Book Private Suite</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUEST TAB 5: FOLIO & CHARGES -->
+      <div id="tab_guestBilling" class="tab-panel d-none">
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>Current Residency Folio</span>
+            <span class="text-gold font-weight-bold">$1,850.00 Total</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.85rem;" class="mb-3">Room Charges & Fine Dining incidental summary.</p>
+          <button class="btn btn-gold btn-sm" onclick="window.location.href='404.html';">Download Folio PDF</button>
+        </div>
+      </div>
+
+      <!-- GUEST TAB 6: STAY PREFERENCES -->
+      <div id="tab_guestSettings" class="tab-panel d-none">
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">
+            <span>Guest Residency Preferences</span>
+          </div>
+          <p class="text-muted mb-4">Customized pillow softness, dietary requirements, and acoustic silence preferences saved for all future visits.</p>
+
+          <form onsubmit="event.preventDefault(); window.location.href='404.html';">
+            <div class="mb-3">
+              <label class="form-label font-weight-bold">Pillow Menu Preference</label>
+              <select class="form-select">
+                <option selected>Hungarian Goose Down (Extra Soft)</option>
+                <option>Anatomic Memory Foam</option>
+                <option>Organic Silk Fiber</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold">Update Preferences</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// SIDEBAR TOGGLE FOR MOBILE
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (sidebar) {
+    sidebar.classList.toggle('show');
+    if (backdrop) backdrop.classList.toggle('show');
+    if (sidebar.classList.contains('show')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+}
+
+// ROLE SWITCHER (STAFF VS GUEST VIP)
+function setDashboardRole(role) {
+  const isStaff = role === 'staff';
+  sessionStorage.setItem('stacklyUserRole', isStaff ? 'staff' : 'guest');
+  const email = sessionStorage.getItem('stacklyUserEmail') || '';
+  const savedName = sessionStorage.getItem('stacklyUserName') || '';
+  const displayName = email || savedName || (isStaff ? 'Madison Alley' : 'Lady Eleanor Sterling');
+  
+  const btnStaff = document.getElementById('btnRoleStaff');
+  const btnGuest = document.getElementById('btnRoleGuest');
+  if(btnStaff) btnStaff.classList.toggle('active', isStaff);
+  if(btnGuest) btnGuest.classList.toggle('active', !isStaff);
+  
+  document.getElementById('staffNav').classList.toggle('d-none', !isStaff);
+  document.getElementById('guestNav').classList.toggle('d-none', isStaff);
+
+  if(isStaff) {
+    document.getElementById('userNameTxt').textContent = displayName;
+    document.getElementById('userRoleTxt').textContent = "Staff Manager";
+    document.getElementById('userAvatarImg').src = "images/hotel_img_f2c1d87da5.webp";
+    const staffTabs = ['dashMain','dashRooms','dashCheckouts','dashEnquiries','dashPayments','dashReports','dashAgents','dashSettings'];
+    const savedTab = sessionStorage.getItem('stacklyActiveTab') || '';
+    switchTab(staffTabs.includes(savedTab) ? savedTab : 'dashMain');
+  } else {
+    document.getElementById('userNameTxt').textContent = displayName;
+    document.getElementById('userRoleTxt').textContent = "Residency VIP Member";
+    document.getElementById('userAvatarImg').src = "images/hotel_img_9958072023.webp";
+    const guestTabs = ['guestKey','guestButler','guestDining','guestSpa','guestBilling','guestSettings'];
+    const savedTab = sessionStorage.getItem('stacklyActiveTab') || '';
+    switchTab(guestTabs.includes(savedTab) ? savedTab : 'guestKey');
+  }
+}
+
+// NUMBER COUNTER ANIMATION EFFECT
+function animateCounters() {
+  document.querySelectorAll('.stat-number').forEach(counter => {
+    const target = parseInt(counter.dataset.target);
+    if(isNaN(target)) return;
+    let count = 0;
+    const speed = Math.max(1, Math.ceil(target / 25));
+    const prefix = counter.textContent.includes('$') ? '$' : '';
+    const suffix = counter.textContent.includes('%') ? '%' : '';
+
+    const timer = setInterval(() => {
+      count += speed;
+      if (count >= target) {
+        counter.textContent = prefix + (target < 10 && !prefix ? '0' + target : target.toLocaleString()) + suffix;
+        clearInterval(timer);
+      } else {
+        counter.textContent = prefix + (count < 10 && !prefix ? '0' + count : count.toLocaleString()) + suffix;
+      }
+    }, 35);
+  });
+}
+
+// DIGITAL KEY UNLOCK EFFECT
+function unlockSuiteDoor() {
+  const circle = document.getElementById('digitalKeyCircle');
+  const btn = document.getElementById('btnUnlockDoor');
+  
+  circle.classList.add('unlocked');
+  circle.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+  btn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Villa #402 Unlocked!';
+  btn.classList.replace('btn-unlock-gold', 'btn-success');
+
+  setTimeout(() => {
+    circle.classList.remove('unlocked');
+    circle.innerHTML = '<i class="fa-solid fa-key"></i>';
+    btn.innerHTML = '<i class="fa-solid fa-lock-open me-2"></i> TAP TO UNLOCK SUITE DOOR';
+    btn.classList.replace('btn-success', 'btn-unlock-gold');
+  }, 4000);
+}
+
+// MOBILE SEARCH EXPANDABLE BAR TOGGLE
+function toggleMobileSearch() {
+  const bar = document.getElementById('mobileSearchBar');
+  const input = document.getElementById('mobileSearchInput');
+  if (bar) {
+    bar.classList.toggle('show');
+    if (bar.classList.contains('show') && input) {
+      input.focus();
+    }
+  }
+}
+
+// TOUCH SWIPE GESTURES FOR MOBILE SIDEBAR
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+  
+  // Swipe left to close sidebar if open
+  if (sidebar.classList.contains('show') && (touchStartX - touchEndX > 50)) {
+    toggleSidebar();
+  }
+  // Swipe right from left edge to open sidebar if closed
+  else if (!sidebar.classList.contains('show') && touchStartX < 35 && (touchEndX - touchStartX > 50) && window.innerWidth < 992) {
+    toggleSidebar();
+  }
+}
+
+// TABLE SEARCH FILTER
+function filterTable(query) {
+  const q = query.toLowerCase();
+  
+  // Keep desktop and mobile search inputs in sync
+  const desktopInput = document.querySelector('.search-input-group.d-none.d-sm-block input');
+  const mobileInput = document.getElementById('mobileSearchInput');
+  if (desktopInput && desktopInput.value !== query) desktopInput.value = query;
+  if (mobileInput && mobileInput.value !== query) mobileInput.value = query;
+
+  const rows = document.querySelectorAll('#bookingTable tbody tr, .table-dashboard tbody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+// SIDEBAR TAB SWITCHING WITH ANIMATED COUNTERS
+function switchTab(tabId) {
+  // Remember active tab so returning from 404 restores the same panel
+  sessionStorage.setItem('stacklyActiveTab', tabId);
+
+  // Hide all tab panels
+  document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('d-none'));
+  
+  // Highlight active sidebar link
+  document.querySelectorAll('.nav-item-link').forEach(link => link.classList.remove('active'));
+  
+  // Show target panel & active link
+  const targetPanel = document.getElementById('tab_' + tabId);
+  const targetLink = document.getElementById('link_' + tabId);
+  
+  if (targetPanel) {
+    targetPanel.classList.remove('d-none');
+  }
+  if (targetLink) {
+    targetLink.classList.add('active');
+  }
+
+  // Trigger integer counter animations
+  setTimeout(animateCounters, 50);
+
+  // Close mobile sidebar if open
+  if (window.innerWidth < 992) {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (sidebar) sidebar.classList.remove('show');
+    if (backdrop) backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+}
+
+// INITIALIZE ON LOAD
+window.addEventListener('load', () => {
+  animateCounters();
+  
+  // Check URL parameters for role, fall back to stored session or staff default
+  const params = new URLSearchParams(window.location.search);
+  const role = params.get('role') || sessionStorage.getItem('stacklyUserRole') || 'staff';
+  setDashboardRole(role);
+});
+</script>
+
+<script>
+function triggerFastLogoPreloader(targetUrl) {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) {
+    window.location.href = targetUrl || 'index.html';
+    return;
+  }
+  const fill = preloader.querySelector('.pl-bar-fill');
+  if (fill) {
+    fill.style.animation = 'none';
+    fill.offsetHeight;
+    fill.style.animation = 'fastGoldSweep 0.45s cubic-bezier(.22,1,.36,1) forwards';
+  }
+  preloader.classList.remove('preloader-hidden');
+  preloader.style.opacity = '1';
+  preloader.style.visibility = 'visible';
+  setTimeout(() => {
+    window.location.href = targetUrl || 'index.html';
+  }, 450);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const logoElements = document.querySelectorAll('.navbar-brand, .brand-logo-img, .topbar-logo, .mobile-menu-logo, .footer-logo-img');
+  logoElements.forEach(el => {
+    el.addEventListener('click', (e) => {
+      const anchor = el.closest('a') || (el.tagName === 'A' ? el : null);
+      if (anchor) {
+        e.preventDefault();
+        const targetUrl = anchor.getAttribute('href') || 'index.html';
+        triggerFastLogoPreloader(targetUrl);
+      }
+    });
+  });
+});
+
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('preloader-hidden');
+    }, 350);
+  }
+});
+</script>
+
+<script>
+function triggerCinematicHeroReveal() {
+  const heroContainer = document.querySelector('.hero, .page-banner');
+  if (heroContainer) {
+    heroContainer.classList.remove('hero-cinematic-active');
+    setTimeout(() => {
+      heroContainer.classList.add('hero-cinematic-active');
+    }, 180);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', triggerCinematicHeroReveal);
+window.addEventListener('load', triggerCinematicHeroReveal);
+</script>
+
+</body>
+</html>

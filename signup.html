@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Stackly Luxury Hotel</title>
+<link rel="icon" type="image/webp" href="logo_matching_light.webp">
+<meta name="description" content="Create your Stackly residency account and unlock member privileges, reservations, and custom stay preferences.">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary-navy:#0B132B;
+  --navy-light:#1C2541;
+  --accent-gold:#D4AF6A;
+  --gold-light:#e2c286;
+  --bg-ivory:#FAF9F5;
+  --bg-white:#FFFFFF;
+  --text-dark:#1E2925;
+  --text-muted:#4a5a54;
+  --line: rgba(212,175,106,0.3);
+  --shadow-light: 0 15px 40px rgba(11,19,43,0.08);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-ivory);
+  color:var(--text-dark);
+  font-family:'Manrope',sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent-gold);color:var(--primary-navy);}
+
+h1,h2,h3,h4,h5,.display-font{
+  font-family:'Bodoni Moda',serif;
+  color:var(--primary-navy);
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+.script{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+}
+.eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--accent-gold);
+  font-size:1rem;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:36px;height:1px;
+  background:var(--accent-gold);
+  display:inline-block;
+}
+.text-gold{color:var(--accent-gold)!important;}
+.text-navy{color:var(--primary-navy)!important;}
+
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+
+/* BUTTONS */
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--accent-gold));
+  color:var(--primary-navy);
+  border:none;
+  padding:14px 34px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:2px;
+  transition:transform .4s ease, box-shadow .4s ease;
+  display:inline-block;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(212,175,106,0.5);color:var(--primary-navy);}
+
+.btn-social{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  color:var(--text-dark);
+  padding:12px;
+  border-radius:2px;
+  font-size:0.85rem;
+  transition:all .3s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  font-weight:600;
+}
+.btn-social:hover{
+  border-color:var(--accent-gold);
+  background:rgba(212,175,106,0.1);
+  color:var(--primary-navy);
+}
+
+/* LOGIN MAIN CONTAINER */
+.login-section{
+  flex-grow:1;
+  padding:80px 0;
+  min-height:100vh;
+  background:linear-gradient(180deg,rgba(11,19,43,0.45) 0%,rgba(11,19,43,0.75) 100%),
+              url('images/hotel_img_8bfec64f25.webp') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+}
+
+.login-card{
+  position:relative;
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  box-shadow:0 25px 50px rgba(11,19,43,0.15);
+  padding:46px 40px;
+  color:var(--text-dark);
+}
+
+/* ROLE SWITCH */
+.role-switch{
+  display:flex;
+  background:var(--bg-ivory);
+  border:1px solid var(--line);
+  border-radius:40px;
+  padding:5px;
+  gap:4px;
+}
+.role-btn{
+  border:none;
+  background:transparent;
+  color:var(--text-muted);
+  padding:10px 26px;
+  border-radius:40px;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:all .3s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+.role-btn.active{
+  background:var(--primary-navy);
+  color:var(--accent-gold);
+  box-shadow:0 6px 14px rgba(11,19,43,0.25);
+}
+
+.form-luxury .form-control{
+  background:var(--bg-ivory);
+  border:1px solid var(--line);
+  color:var(--text-dark);
+  border-radius:2px;
+  padding:14px 18px;
+  font-size:0.95rem;
+}
+.form-luxury .form-control:focus{
+  background:var(--bg-white);
+  color:var(--text-dark);
+  box-shadow:0 0 0 2px var(--accent-gold);
+  border-color:var(--accent-gold);
+}
+.form-luxury label{
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:var(--text-muted);
+  margin-bottom:8px;
+  font-weight:600;
+}
+.form-luxury .form-select{
+  background:var(--bg-ivory);
+  border:1px solid var(--line);
+  color:var(--text-dark);
+  border-radius:2px;
+  padding:14px 18px;
+  font-size:0.95rem;
+}
+.form-luxury .form-select:focus{
+  background:var(--bg-white);
+  color:var(--text-dark);
+  box-shadow:0 0 0 2px var(--accent-gold);
+  border-color:var(--accent-gold);
+}
+/* INLINE CUSTOM VALIDATION STYLES */
+.invalid-feedback-custom {
+  color: #ef4444;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 6px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.invalid-feedback-custom.show {
+  display: flex !important;
+}
+.form-control.is-invalid-custom,
+.form-check-input.is-invalid-custom {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important;
+  background-color: rgba(239, 68, 68, 0.02) !important;
+}
+
+.privilege-box{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:36px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:var(--shadow-light);
+}
+.privilege-item{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  margin-bottom:24px;
+}
+.privilege-item:last-child{margin-bottom:0;}
+.privilege-icon{
+  width:42px;height:42px;
+  border-radius:50%;
+  background:rgba(201,162,39,0.12);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent-gold);
+  font-size:1.1rem;
+  flex-shrink:0;
+}
+
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--primary-navy, #0B132B);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  opacity:1;visibility:visible;
+  transition:opacity 0.35s cubic-bezier(.19,1,.22,1), visibility 0.35s ease;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#preloader.preloader-hidden{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+.preloader-luxury-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+
+.preloader-crest-wrapper{
+  position:relative;width:76px;height:76px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.preloader-crest-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px dashed #D4AF6A;
+  animation:crestSpinClockwise 12s linear infinite;
+}
+
+.preloader-crest-ring-inner{
+  position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(229,195,120,0.4);
+  animation:crestSpinCounter 8s linear infinite;
+}
+
+@keyframes crestSpinClockwise{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes crestSpinCounter{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+
+.preloader-crest-icon{
+  font-size:1.6rem;color:#D4AF6A;position:relative;z-index:2;
+  filter:drop-shadow(0 0 12px rgba(212,175,106,0.7));
+  animation:crestPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes crestPulse{
+  0%{transform:scale(0.95);opacity:0.85;}
+  100%{transform:scale(1.1);opacity:1;filter:drop-shadow(0 0 20px rgba(229,195,120,0.95));}
+}
+
+.pl-logo-img{
+  height:52px;width:auto;max-width:220px;object-fit:contain;display:block;
+  margin-bottom:18px;filter:drop-shadow(0 4px 15px rgba(0,0,0,0.4));
+}
+
+.pl-bar{
+  width:200px;height:3px;background:rgba(255,255,255,0.12);
+  border-radius:3px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.pl-bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0%;
+  background:linear-gradient(90deg, #D4AF6A, #E5C378, #FFFFFF);
+  border-radius:3px;box-shadow:0 0 12px rgba(212,175,106,0.9);
+  animation:fastGoldSweep 0.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes fastGoldSweep{
+  0%{width:0%;}
+  50%{width:70%;}
+  100%{width:100%;}
+}
+
+.preloader-tagline{
+  font-family:'Bodoni Moda',serif;
+  font-size:0.72rem;letter-spacing:3px;color:#D4AF6A;
+  margin-top:14px;text-transform:uppercase;font-weight:600;opacity:0.9;
+}
+.reveal{opacity:0;}
+
+/* CINEMATIC HERO TEXT REVEAL SYSTEM */
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5 {
+  opacity: 0 !important;
+  transform: translateY(50px) scale(0.96);
+  filter: blur(12px);
+  will-change: transform, opacity, filter;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-cinematic-active .hero-reveal-1 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.15s !important;
+}
+
+.hero-cinematic-active .hero-reveal-2 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.35s !important;
+}
+
+.hero-cinematic-active .hero-reveal-3 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.55s !important;
+}
+
+.hero-cinematic-active .hero-reveal-4 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.75s !important;
+}
+
+.hero-cinematic-active .hero-reveal-5 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.95s !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-luxury-box">
+    <div class="preloader-crest-wrapper">
+      <div class="preloader-crest-ring"></div>
+      <div class="preloader-crest-ring-inner"></div>
+      <div class="preloader-crest-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+    </div>
+    <img src="logo_matching_light.webp" alt="Stackly Luxury Hotel" class="pl-logo-img">
+    <div class="pl-bar">
+      <div class="pl-bar-fill"></div>
+    </div>
+    <div class="preloader-tagline">STAY AT STACKLY • SALEM</div>
+  </div>
+</div>
+
+<!-- SIGNUP SECTION -->
+<section class="login-section" style="padding-top:60px;">
+  <div class="container">
+    <div class="row g-5 align-items-stretch justify-content-center">
+
+      <!-- Register Card Column -->
+      <div class="col-lg-6 col-md-10 reveal">
+        <div class="login-card">
+          <!-- BACK BUTTON -->
+          <a href="login.html" class="back-btn" aria-label="Back to previous page"><i class="fa-solid fa-arrow-left"></i></a>
+          <div class="text-center mb-4">
+            <!-- EMBEDDED HIGH-CONTRAST LOGO CONTAINER -->
+            <div style="background:var(--primary-navy); padding:16px 32px; border-radius:8px; display:inline-block; box-shadow:0 12px 30px rgba(11,19,43,0.35); border:1px solid var(--line); margin-bottom:16px;">
+              <a href="index.html"><img src="logo_matching_light.webp" alt="Stackly Logo" style="height:52px;width:auto;display:block;"></a>
+            </div>
+            <p style="color:var(--text-muted);font-size:0.92rem;font-weight:600;" class="mb-0">Join The Stackly Residency</p>
+          </div>
+
+          <!-- Role Selection -->
+          <div class="text-center mb-4">
+            <div class="eyebrow mb-3" style="display:flex;justify-content:center;" id="roleBadge">New Registration</div>
+            <div class="role-switch" style="justify-content:center;">
+              <button type="button" class="role-btn" data-role="staff" onclick="setRole('staff')"><i class="fa-solid fa-briefcase"></i> Staff</button>
+              <button type="button" class="role-btn active" data-role="guest" onclick="setRole('guest')"><i class="fa-solid fa-user"></i> Guest</button>
+            </div>
+          </div>
+
+          <!-- Register Form -->
+          <form class="form-luxury" onsubmit="event.preventDefault(); signUp();" novalidate>
+            <div class="mb-3">
+              <label>Full Title & Name</label>
+              <input type="text" id="signupName" class="form-control" placeholder="e.g. Lord Alexander Sterling" pattern="^[^\d]+$" title="Numbers are not allowed in the Name field">
+              <div class="invalid-feedback-custom" id="signupNameError"></div>
+            </div>
+            <div class="mb-3">
+              <label>Email Address</label>
+              <input type="email" id="signupEmail" class="form-control" placeholder="you@email.com">
+              <div class="invalid-feedback-custom" id="signupEmailError"></div>
+            </div>
+            <div class="mb-3">
+              <label>Create Password</label>
+              <input type="password" id="signupPassword" class="form-control" placeholder="Minimum 6 characters">
+              <div class="invalid-feedback-custom" id="signupPasswordError"></div>
+            </div>
+            <div class="mb-4">
+              <label>Confirm Password</label>
+              <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password">
+              <div class="invalid-feedback-custom" id="confirmPasswordError"></div>
+            </div>
+            <div class="mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="termsCheck">
+                <label class="form-check-label text-capitalize font-weight-normal" for="termsCheck" style="color:var(--text-muted);font-size:0.8rem;font-weight:600;">I agree to the <a href="404.html" class="text-gold">Terms of Residency</a> & <a href="404.html" class="text-gold">Privacy Policy</a></label>
+              </div>
+              <div class="invalid-feedback-custom" id="termsCheckError"></div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 mb-3">Create Resident Account</button>
+
+            <div class="text-center position-relative mb-4">
+              <hr style="border-color:var(--line);">
+              <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-white);padding:0 14px;font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;">Or Sign Up With</span>
+            </div>
+
+            <div class="row g-2 mb-4">
+              <div class="col-6">
+                <button type="button" class="btn-social" onclick="window.location.href='404.html';"><i class="fa-brands fa-google text-gold"></i> Google</button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn-social" onclick="window.location.href='404.html';"><i class="fa-brands fa-apple text-gold"></i> Apple ID</button>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <a href="login.html" style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Already a resident? <span class="text-gold">Sign In</span></a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Member Privileges Right Column -->
+      <div class="col-lg-5 col-md-10 reveal">
+        <div class="privilege-box">
+          <div class="eyebrow hero-reveal-2 mb-2">Member Privileges</div>
+          <h3 class="mb-4">Why Join The Stackly Residency?</h3>
+
+          <div class="privilege-item">
+            <div class="privilege-icon"><i class="fa-solid fa-crown"></i></div>
+            <div>
+              <h5 class="mb-1 text-gold">Guaranteed Suite Upgrades</h5>
+              <p style="color:var(--text-muted);font-size:0.85rem;" class="mb-0">Complimentary category upgrades upon availability for member bookings.</p>
+            </div>
+          </div>
+
+          <div class="privilege-item">
+            <div class="privilege-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <h5 class="mb-1 text-gold">Flexible Check-In / Out</h5>
+              <p style="color:var(--text-muted);font-size:0.85rem;" class="mb-0">Priority early arrival and guaranteed 4:00 PM late check-out privileges.</p>
+            </div>
+          </div>
+
+          <div class="privilege-item">
+            <div class="privilege-icon"><i class="fa-solid fa-wine-glass"></i></div>
+            <div>
+              <h5 class="mb-1 text-gold">Sommelier Cellar Invitations</h5>
+              <p style="color:var(--text-muted);font-size:0.85rem;" class="mb-0">Private tasting access to rare vintages with Head Sommelier Jean-Luc.</p>
+            </div>
+          </div>
+
+          <div class="privilege-item">
+            <div class="privilege-icon"><i class="fa-solid fa-helicopter"></i></div>
+            <div>
+              <h5 class="mb-1 text-gold">Priority Helipad & Yachting</h5>
+              <p style="color:var(--text-muted);font-size:0.85rem;" class="mb-0">Direct priority booking clearance for resort helicopter and yacht charters.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+window.addEventListener('load', () => {
+  document.getElementById('preloader').style.display = 'none';
+});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el, {opacity:0, y:30}, {
+    opacity:1, y:0, duration:0.9, ease:'power3.out'
+  });
+});
+
+let currentRole = 'guest';
+
+function setRole(role){
+  currentRole = role;
+  sessionStorage.setItem('stacklyUserRole', role);
+  document.querySelectorAll('.role-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.role === role);
+  });
+  const badge = document.getElementById('roleBadge');
+  if(badge) badge.textContent = 'New Registration (' + (role === 'staff' ? 'Staff' : 'Guest') + ')';
+}
+
+// RESTORE SAVED ROLE OR URL PARAMETER ON LOAD
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const roleParam = params.get('role');
+  const storedRole = sessionStorage.getItem('stacklyUserRole');
+  const initialRole = roleParam || storedRole || 'guest';
+  setRole(initialRole);
+});
+
+function showError(inputId, errorId, msg) {
+  const el = document.getElementById(inputId);
+  const errEl = document.getElementById(errorId);
+  if (el) el.classList.add('is-invalid-custom');
+  if (errEl) {
+    errEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> ' + msg;
+    errEl.classList.add('show');
+  }
+}
+
+function clearErrors() {
+  document.querySelectorAll('.is-invalid-custom').forEach(el => el.classList.remove('is-invalid-custom'));
+  document.querySelectorAll('.invalid-feedback-custom').forEach(el => {
+    el.classList.remove('show');
+    el.textContent = '';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const nameInput = document.getElementById('signupName');
+  if(nameInput) {
+    nameInput.addEventListener('input', () => {
+      if(/\d/.test(nameInput.value)) {
+        nameInput.value = nameInput.value.replace(/\d/g, '');
+        showError('signupName', 'signupNameError', 'Numbers are not allowed in the Name field.');
+      } else {
+        nameInput.classList.remove('is-invalid-custom');
+        const err = document.getElementById('signupNameError');
+        if(err) err.classList.remove('show');
+      }
+    });
+  }
+
+  ['signupName', 'signupEmail', 'signupPassword', 'confirmPassword', 'termsCheck'].forEach(id => {
+    const input = document.getElementById(id);
+    if(input) {
+      ['input', 'change', 'keyup'].forEach(evt => {
+        input.addEventListener(evt, () => {
+          if(id !== 'signupName' || !/\d/.test(input.value)) {
+            input.classList.remove('is-invalid-custom');
+            const err = document.getElementById(id + 'Error');
+            if(err) err.classList.remove('show');
+          }
+        });
+      });
+    }
+  });
+});
+
+function signUp(){
+  clearErrors();
+  let isValid = true;
+
+  const role = currentRole;
+  const nameInput = document.getElementById('signupName');
+  const name = (nameInput.value || '').trim();
+  if (!name) {
+    showError('signupName', 'signupNameError', 'Please enter your full title & name.');
+    if(isValid) nameInput.focus();
+    isValid = false;
+  } else if (/\d/.test(name)) {
+    showError('signupName', 'signupNameError', 'Numbers are not allowed in the Name field. Please use letters only.');
+    if(isValid) nameInput.focus();
+    isValid = false;
+  }
+
+  const emailInput = document.getElementById('signupEmail');
+  const email = (emailInput.value || '').trim();
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/i;
+
+  if (!email) {
+    showError('signupEmail', 'signupEmailError', 'Please enter your email address.');
+    if(isValid) emailInput.focus();
+    isValid = false;
+  } else if (!emailRegex.test(email)) {
+    showError('signupEmail', 'signupEmailError', "Invalid email address! Email must end with '.com' (e.g. user@example.com).");
+    if(isValid) emailInput.focus();
+    isValid = false;
+  }
+
+  const passwordInput = document.getElementById('signupPassword');
+  const password = passwordInput.value || '';
+  if (!password) {
+    showError('signupPassword', 'signupPasswordError', 'Please create a password.');
+    if(isValid) passwordInput.focus();
+    isValid = false;
+  } else if (password.length < 6) {
+    showError('signupPassword', 'signupPasswordError', 'Password must be at least 6 characters long.');
+    if(isValid) passwordInput.focus();
+    isValid = false;
+  }
+
+  const confirmInput = document.getElementById('confirmPassword');
+  const confirmPassword = confirmInput.value || '';
+  if (!confirmPassword) {
+    showError('confirmPassword', 'confirmPasswordError', 'Please re-enter your password to confirm.');
+    if(isValid) confirmInput.focus();
+    isValid = false;
+  } else if (password !== confirmPassword) {
+    showError('confirmPassword', 'confirmPasswordError', 'Passwords do not match. Please re-enter.');
+    if(isValid) confirmInput.focus();
+    isValid = false;
+  }
+
+  const termsCheck = document.getElementById('termsCheck');
+  if (termsCheck && !termsCheck.checked) {
+    showError('termsCheck', 'termsCheckError', 'Please agree to the Terms of Residency & Privacy Policy.');
+    isValid = false;
+  }
+
+  if (!isValid) return;
+
+  sessionStorage.setItem('stacklyUserName', name);
+  sessionStorage.setItem('stacklyUserEmail', email);
+  sessionStorage.setItem('stacklyUserRole', role);
+  window.location.href = 'login.html?role=' + role;
+}
+</script>
+<script>
+function triggerFastLogoPreloader(targetUrl) {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) {
+    window.location.href = targetUrl || 'index.html';
+    return;
+  }
+  const fill = preloader.querySelector('.pl-bar-fill');
+  if (fill) {
+    fill.style.animation = 'none';
+    fill.offsetHeight;
+    fill.style.animation = 'fastGoldSweep 0.45s cubic-bezier(.22,1,.36,1) forwards';
+  }
+  preloader.classList.remove('preloader-hidden');
+  preloader.style.opacity = '1';
+  preloader.style.visibility = 'visible';
+  setTimeout(() => {
+    window.location.href = targetUrl || 'index.html';
+  }, 450);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const logoElements = document.querySelectorAll('.navbar-brand, .brand-logo-img, .topbar-logo, .mobile-menu-logo, .footer-logo-img');
+  logoElements.forEach(el => {
+    el.addEventListener('click', (e) => {
+      const anchor = el.closest('a') || (el.tagName === 'A' ? el : null);
+      if (anchor) {
+        e.preventDefault();
+        const targetUrl = anchor.getAttribute('href') || 'index.html';
+        triggerFastLogoPreloader(targetUrl);
+      }
+    });
+  });
+});
+
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('preloader-hidden');
+    }, 350);
+  }
+});
+</script>
+
+<script>
+function triggerCinematicHeroReveal() {
+  const heroContainer = document.querySelector('.hero, .page-banner');
+  if (heroContainer) {
+    heroContainer.classList.remove('hero-cinematic-active');
+    setTimeout(() => {
+      heroContainer.classList.add('hero-cinematic-active');
+    }, 180);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', triggerCinematicHeroReveal);
+window.addEventListener('load', triggerCinematicHeroReveal);
+</script>
+
+</body>
+</html>

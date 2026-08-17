@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stackly Journal — Luxury Lifestyle, Art & Gastronomy</title>
+<link rel="icon" type="image/webp" href="logo_matching_light.webp">
+<meta name="description" content="Read curated stories on quiet luxury architecture, Michelin gastronomy, rare cellar vintages, and marine wellness in The Stackly Journal.">
+
+<!-- Bootstrap 5.3.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary-navy:#0B132B;
+  --navy-light:#1C2541;
+  --navy-dark:#070B19;
+  --accent-gold:#D4AF6A;
+  --gold-light:#E5C378;
+  --bg-ivory:#FAF8F5;
+  --bg-white:#FFFFFF;
+  --text-dark:#0F172A;
+  --text-muted:#475569;
+  --line: rgba(212,175,106,0.35);
+  --shadow-light: 0 15px 40px rgba(11,19,43,0.08);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-ivory);
+  color:var(--text-dark);
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent-gold);color:var(--primary-navy);}
+
+h1,h2,h3,h4,h5,.display-font{
+  font-family:'Bodoni Moda',serif;
+  color:var(--primary-navy);
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+.script{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+}
+.eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--accent-gold);
+  font-size:1.05rem;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:40px;height:1px;
+  background:var(--accent-gold);
+  display:inline-block;
+}
+.text-gold{color:var(--accent-gold)!important;}
+.text-navy{color:var(--primary-navy)!important;}
+.bg-navy{background:var(--primary-navy)!important;color:var(--bg-ivory)!important;}
+.bg-navy h1,.bg-navy h2,.bg-navy h3,.bg-navy h4,.bg-navy h5{color:var(--bg-white)!important;}
+
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.section-pad{padding:120px 0;}
+@media(max-width:768px){.section-pad{padding:70px 0;}}
+
+/* BUTTONS */
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--accent-gold));
+  color:var(--primary-navy);
+  border:none;
+  padding:15px 36px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:2px;
+  transition:transform .4s ease, box-shadow .4s ease;
+  display:inline-block;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(212,175,106,0.5);color:var(--primary-navy);}
+
+.btn-outline-navy{
+  border:1px solid var(--primary-navy);
+  color:var(--primary-navy);
+  padding:14px 34px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:2px;
+  background:transparent;
+  transition:all .4s ease;
+  display:inline-block;
+}
+.btn-outline-navy:hover{background:var(--primary-navy);color:var(--bg-ivory);}
+
+.btn-outline-ivory{
+  border:1px solid rgba(250,249,245,0.5);
+  color:var(--bg-ivory);
+  padding:14px 34px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  font-size:0.8rem;
+  border-radius:2px;
+  background:transparent;
+  transition:all .4s ease;
+  display:inline-block;
+}
+.btn-outline-ivory:hover{background:var(--bg-ivory);color:var(--primary-navy);}
+
+/* NAVBAR */
+.navbar-stackly{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:10px 0;
+  transition:all .45s cubic-bezier(.19,1,.22,1);
+  background:rgba(11,19,43,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.navbar-stackly.scrolled{
+  padding:8px 0;
+  background:rgba(11,19,43,0.95);
+  box-shadow:0 10px 30px rgba(11,19,43,0.3);
+}
+.brand-logo-img{
+  height:50px !important;
+  width:auto !important;
+  max-width:200px !important;
+  object-fit:contain;
+  display:block;
+}
+.navbar-stackly.scrolled .brand-logo-img{
+  height:50px !important;
+}
+/* FOOTER LOGO MATCHING HEADER LOGO SIZE */
+.footer-logo-img {
+  height: 50px !important;
+  width: auto !important;
+  max-width: 200px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+  margin-bottom: 20px !important;
+}
+
+/* DESKTOP NAV LINKS & LOGIN BUTTON VISIBILITY FIX */
+.nav-link-stackly,
+.navbar-stackly .nav-link {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  color: var(--bg-ivory) !important;
+  margin: 0 14px !important;
+  padding: 8px 0 !important;
+  position: relative !important;
+  transition: color 0.3s ease !important;
+  display: inline-block !important;
+}
+.nav-link-stackly::after,
+.navbar-stackly .nav-link::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 0 !important;
+  height: 2px !important;
+  background: var(--accent-gold) !important;
+  transition: width 0.35s ease !important;
+}
+.nav-link-stackly:hover,
+.nav-link-stackly.active,
+.navbar-stackly .nav-link:hover,
+.navbar-stackly .nav-link.active {
+  color: var(--accent-gold) !important;
+}
+.nav-link-stackly:hover::after,
+.nav-link-stackly.active::after,
+.navbar-stackly .nav-link:hover::after,
+.navbar-stackly .nav-link.active::after {
+  width: 100% !important;
+}
+.nav-login-btn,
+.navbar-stackly .nav-login-btn {
+  border: 1px solid var(--accent-gold) !important;
+  color: var(--accent-gold) !important;
+  padding: 9px 24px !important;
+  border-radius: 4px !important;
+  margin-left: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  background: transparent !important;
+  transition: all 0.35s ease !important;
+}
+.nav-login-btn:hover,
+.navbar-stackly .nav-login-btn:hover {
+  background: var(--accent-gold) !important;
+  color: var(--primary-navy) !important;
+  box-shadow: 0 4px 15px rgba(212,175,106,0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+@media (max-width: 991.98px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+  .navbar-stackly,
+  .navbar-stackly.scrolled,
+  header.navbar-stackly,
+  header.navbar-stackly.scrolled,
+  nav.navbar-stackly,
+  nav.navbar-stackly.scrolled {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1050 !important;
+    background: rgba(11, 19, 43, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    padding: 0 16px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    box-shadow: 0 6px 20px rgba(11,19,43,0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .navbar-stackly .container,
+  .navbar-stackly.scrolled .container,
+  .navbar-stackly .container-fluid,
+  .navbar-stackly.scrolled .container-fluid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    min-height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .hero { margin-top: 0 !important; }
+  .navbar-brand,
+  .navbar-stackly.scrolled .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100% !important;
+    max-height: 64px !important;
+    line-height: 1 !important;
+    overflow: visible !important;
+    align-self: center !important;
+  }
+  .brand-logo-img,
+  .navbar-stackly .brand-logo-img,
+  .navbar-stackly.scrolled .brand-logo-img,
+  a.navbar-brand img,
+  a.navbar-brand img.brand-logo-img {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    width: auto !important;
+    max-width: 140px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    align-self: center !important;
+    transform: none !important;
+  }
+    .footer-logo-img {
+    height: 32px !important;
+    width: auto !important;
+    max-width: 140px !important;
+    margin-bottom: 16px !important;
+  }
+  .navbar-toggler {
+    padding: 6px 10px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 38px !important;
+    width: 42px !important;
+    border: 1px solid var(--accent-gold) !important;
+    border-radius: 4px !important;
+    background: rgba(212, 175, 106, 0.15) !important;
+    color: var(--accent-gold) !important;
+    font-size: 1.25rem !important;
+    transition: all 0.3s ease !important;
+    outline: none !important;
+    align-self: center !important;
+  }
+  .navbar-toggler:hover,
+  .navbar-toggler:focus {
+    background: var(--accent-gold) !important;
+    color: var(--primary-navy) !important;
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 4px 12px rgba(212, 175, 106, 0.4) !important;
+  }
+  .navbar-toggler i,
+  .navbar-toggler .fa-bars {
+    color: inherit !important;
+    font-size: 1.25rem !important;
+  }
+  .navbar-toggler i,
+  .navbar-toggler .fa-bars {
+    color: inherit !important;
+    font-size: 1.25rem !important;
+  }
+  .navbar-collapse {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    background: var(--primary-navy) !important;
+    z-index: 99999 !important;
+    padding: 30px 24px 60px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    transition: transform 0.45s cubic-bezier(.19,1,.22,1), opacity 0.4s ease, visibility 0.4s ease !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+  .navbar-collapse.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    touch-action: auto !important;
+  }
+  .mobile-menu-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-menu-logo {
+    height: 48px;
+    width: auto;
+  }
+  .mobile-menu-close-btn {
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .navbar-nav {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 24px !important;
+  }
+  .nav-link-stackly {
+    font-size: 1.25rem !important;
+    padding: 15px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(212,175,106,0.25);
+    display: block;
+    width: 100%;
+    color: var(--bg-ivory) !important;
+  }
+  .nav-link-stackly:hover, .nav-link-stackly.active {
+    color: var(--accent-gold) !important;
+  }
+  .nav-login-btn {
+    margin: 20px 0 0 0 !important;
+    width: 100%;
+    text-align: center;
+    padding: 14px 0 !important;
+    font-size: 1rem !important;
+    border-radius: 4px !important;
+  }
+}
+
+/* READING PROGRESS BAR */
+#readingProgress{
+  position:fixed;top:0;left:0;height:3px;background:var(--accent-gold);z-index:1001;width:0%;
+  transition:width .1s ease;
+}
+
+/* PAGE BANNER */
+.page-banner{
+  position:relative;
+  padding-top:190px;padding-bottom:110px;
+  background:linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0.55) 60%,rgba(0,0,0,0.75) 100%),
+              url('images/hotel_img_0b8b682305.webp') center/cover no-repeat;
+  border-bottom:1px solid var(--line);
+  color:var(--bg-white);
+}
+.page-title{
+  font-size:clamp(2.6rem,5.8vw,4.6rem);
+  line-height:1.1;
+  color:#FFFFFF!important;
+  font-weight:700;
+  text-shadow:0 4px 20px rgba(0,0,0,0.7), 0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom:12px;
+}
+.breadcrumb-custom{
+  font-size:0.9rem;
+  color:#FFFFFF;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:600;
+  text-shadow:0 2px 10px rgba(0,0,0,0.8);
+  background:rgba(11,19,43,0.75);
+  display:inline-block;
+  padding:6px 22px;
+  border-radius:30px;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(212,175,106,0.4);
+}
+.breadcrumb-custom a{color:var(--accent-gold);font-weight:700;}
+
+/* CATEGORY FILTERS */
+.filter-btn{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  color:var(--text-dark);
+  padding:10px 26px;
+  border-radius:30px;
+  font-size:0.82rem;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:all .3s ease;
+  margin:4px;
+  font-weight:600;
+  box-shadow:0 4px 15px rgba(11,19,43,0.04);
+}
+.filter-btn.active, .filter-btn:hover{
+  background:var(--primary-navy);
+  color:var(--accent-gold);
+  border-color:var(--primary-navy);
+}
+
+/* FEATURED HERO EDITORIAL */
+.featured-blog-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .4s ease;
+  box-shadow:var(--shadow-light);
+}
+.featured-blog-card:hover{border-color:var(--accent-gold);box-shadow:0 20px 40px rgba(11,31,51,0.15);}
+.featured-blog-img{height:460px;width:100%;object-fit:cover;transition:transform .7s ease;}
+.featured-blog-card:hover .featured-blog-img{transform:scale(1.06);}
+
+/* BLOG CARD */
+.blog-card{
+  background:var(--bg-white);
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .4s ease;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow-light);
+}
+.blog-card:hover{transform:translateY(-8px);border-color:var(--accent-gold);box-shadow:0 20px 40px -15px rgba(11,31,51,0.18);}
+.blog-card img{height:250px;width:100%;object-fit:cover;transition:transform .6s ease;}
+.blog-card:hover img{transform:scale(1.08);}
+.blog-card-body{padding:28px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between;}
+.blog-meta{font-size:0.78rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-weight:700;}
+
+/* MODAL READERS */
+.modal-luxury .modal-content{
+  background:var(--navy-light);
+  border:1px solid var(--line);
+  color:var(--bg-ivory);
+  border-radius:6px;
+}
+.modal-luxury .modal-header{border-bottom:1px solid var(--line);}
+.modal-luxury .btn-close{filter:invert(1);}
+
+/* FOOTER */
+footer{background:var(--primary-navy);color:var(--bg-ivory);border-top:1px solid var(--line);padding:80px 0 0;}
+footer h6{font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-gold);margin-bottom:22px;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer ul li{margin-bottom:12px;}
+footer ul li a{color:rgba(248,246,241,0.75);font-size:0.9rem;transition:color .3s;}
+footer ul li a:hover{color:var(--accent-gold);}
+.footer-social a{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;margin-right:8px;color:rgba(248,246,241,0.75);
+  transition:all .3s ease;
+}
+.footer-social a:hover{background:var(--accent-gold);color:var(--primary-navy);border-color:var(--accent-gold);}
+.footer-bottom{border-top:1px solid var(--line);margin-top:60px;padding:22px 0;font-size:0.8rem;color:rgba(248,246,241,0.75);}
+.newsletter-input{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--bg-ivory);padding:10px 0;}
+.newsletter-input:focus{outline:none;border-bottom-color:var(--accent-gold);}
+
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--primary-navy, #0B132B);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  opacity:1;visibility:visible;
+  transition:opacity 0.35s cubic-bezier(.19,1,.22,1), visibility 0.35s ease;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#preloader.preloader-hidden{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+.preloader-luxury-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+
+.preloader-crest-wrapper{
+  position:relative;width:76px;height:76px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.preloader-crest-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px dashed #D4AF6A;
+  animation:crestSpinClockwise 12s linear infinite;
+}
+
+.preloader-crest-ring-inner{
+  position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(229,195,120,0.4);
+  animation:crestSpinCounter 8s linear infinite;
+}
+
+@keyframes crestSpinClockwise{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes crestSpinCounter{0%{transform:rotate(360deg);}100%{transform:rotate(0deg);}}
+
+.preloader-crest-icon{
+  font-size:1.6rem;color:#D4AF6A;position:relative;z-index:2;
+  filter:drop-shadow(0 0 12px rgba(212,175,106,0.7));
+  animation:crestPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes crestPulse{
+  0%{transform:scale(0.95);opacity:0.85;}
+  100%{transform:scale(1.1);opacity:1;filter:drop-shadow(0 0 20px rgba(229,195,120,0.95));}
+}
+
+.pl-logo-img{
+  height:52px;width:auto;max-width:220px;object-fit:contain;display:block;
+  margin-bottom:18px;filter:drop-shadow(0 4px 15px rgba(0,0,0,0.4));
+}
+
+.pl-bar{
+  width:200px;height:3px;background:rgba(255,255,255,0.12);
+  border-radius:3px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.pl-bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0%;
+  background:linear-gradient(90deg, #D4AF6A, #E5C378, #FFFFFF);
+  border-radius:3px;box-shadow:0 0 12px rgba(212,175,106,0.9);
+  animation:fastGoldSweep 0.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes fastGoldSweep{
+  0%{width:0%;}
+  50%{width:70%;}
+  100%{width:100%;}
+}
+
+.preloader-tagline{
+  font-family:'Bodoni Moda',serif;
+  font-size:0.72rem;letter-spacing:3px;color:#D4AF6A;
+  margin-top:14px;text-transform:uppercase;font-weight:600;opacity:0.9;
+}
+.reveal{opacity:0;}
+
+/* CINEMATIC HERO TEXT REVEAL SYSTEM */
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5 {
+  opacity: 0 !important;
+  transform: translateY(50px) scale(0.96);
+  filter: blur(12px);
+  will-change: transform, opacity, filter;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-cinematic-active .hero-reveal-1 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.15s !important;
+}
+
+.hero-cinematic-active .hero-reveal-2 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.35s !important;
+}
+
+.hero-cinematic-active .hero-reveal-3 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.55s !important;
+}
+
+.hero-cinematic-active .hero-reveal-4 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.75s !important;
+}
+
+.hero-cinematic-active .hero-reveal-5 {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  filter: blur(0px) !important;
+  transition-delay: 0.95s !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- READING PROGRESS BAR -->
+<div id="readingProgress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-luxury-box">
+    <div class="preloader-crest-wrapper">
+      <div class="preloader-crest-ring"></div>
+      <div class="preloader-crest-ring-inner"></div>
+      <div class="preloader-crest-icon">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+    </div>
+    <img src="logo_matching_light.webp" alt="Stackly Luxury Hotel" class="pl-logo-img">
+    <div class="pl-bar">
+      <div class="pl-bar-fill"></div>
+    </div>
+    <div class="preloader-tagline">STAY AT STACKLY • SALEM</div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" style="position:fixed;bottom:26px;right:26px;z-index:999;width:48px;height:48px;border-radius:50%;background:var(--champagne);color:var(--midnight);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .4s ease;border:none;"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-stackly" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand py-0" href="index.html">
+      <img src="logo_matching_light.webp" alt="Stackly Logo" class="brand-logo-img">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <div class="mobile-menu-header d-lg-none">
+        <a href="index.html">
+          <img src="logo_matching_light.webp" alt="Stackly Logo" class="mobile-menu-logo">
+        </a>
+        <button class="mobile-menu-close-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <ul class="navbar-nav mx-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="rooms.html">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly active" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-stackly" href="contact.html">Contact</a></li>
+      </ul>
+      <a href="login.html" class="nav-link nav-link-stackly nav-login-btn">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="container text-center">
+    <div class="breadcrumb-custom hero-reveal-1 mb-3"><a href="index.html">Home</a> &nbsp;/&nbsp; Journal</div>
+    <h1 class="page-title hero-reveal-2">The Stackly <span class="script text-champagne">Journal</span></h1>
+    <p class="mt-3 text-champagne" style="max-width:640px;margin:0 auto;font-size:1.05rem;">Curated editorials on quiet luxury architecture, Michelin gastronomy, rare wine cellars, and marine conservation.</p>
+  </div>
+</section>
+
+<!-- SECTION 1: FEATURED EDITORIAL STORY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="eyebrow hero-reveal-2 mb-3 reveal">Editor's Pick</div>
+    <div class="featured-blog-card reveal">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-7">
+          <img src="images/hotel_img_ad422c78c8.webp" alt="The Art of Slow Living" class="featured-blog-img">
+        </div>
+        <div class="col-lg-5 p-4 p-md-5">
+          <span class="blog-meta">Architecture & Restraint</span>
+          <h2 class="mt-2 mb-3">The Art of Slow Living: Acoustic Design in Quiet Coastal Luxury</h2>
+          <p style="color:var(--ivory-dim);font-size:0.92rem;line-height:1.8;" class="mb-4">How triple-glazed acoustic glass, native limestone, and FSC teak wood panels create an impermeable shield against urban noise.</p>
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <img src="images/hotel_img_871dd45cfd.webp" alt="Marco Bellini" style="width:44px;height:44px;border-radius:50%;object-fit:cover;" class="border border-warning">
+              <div>
+                <div style="font-size:0.85rem;font-weight:700;">Marco Bellini</div>
+                <div style="font-size:0.75rem;color:var(--ivory-dim);">Chief Architect • 6 Min Read</div>
+              </div>
+            </div>
+            <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#readModal1">Read Story</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: JOURNAL CATEGORY FILTERS & ARTICLE GRID (8 ARTICLES) -->
+<section class="section-pad bg-midnight2">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="eyebrow hero-reveal-2">Explore Topics</div>
+      <h2>Journal Articles</h2>
+
+      <div class="d-flex justify-content-center flex-wrap mt-4">
+        <button class="filter-btn active" onclick="filterArticles('all', this)">All Stories</button>
+        <button class="filter-btn" onclick="filterArticles('arch', this)">Architecture</button>
+        <button class="filter-btn" onclick="filterArticles('gastro', this)">Gastronomy</button>
+        <button class="filter-btn" onclick="filterArticles('wine', this)">Wine & Spirits</button>
+        <button class="filter-btn" onclick="filterArticles('well', this)">Wellness</button>
+      </div>
+    </div>
+
+    <!-- 8 Articles Grid -->
+    <div class="row g-4" id="articlesGrid">
+
+      <!-- Article 1 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="arch">
+        <div class="blog-card">
+          <img src="images/hotel_img_1d0bb6fa0e.webp" alt="Acoustic Teak Architecture">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Architecture</span>
+              <h4>Acoustic Isolation Engineering</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Exploring the science of soundproof luxury and triple-glazed coastal panels.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">5 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" data-bs-toggle="modal" data-bs-target="#readModal1">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="gastro">
+        <div class="blog-card">
+          <img src="images/hotel_img_1f04c375c7.webp" alt="Culinary Philosophy">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Gastronomy</span>
+              <h4>Culinary Philosophy of Antoine Vance</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Sourcing wild coastal turbot and organic micro-herbs within 50 kilometers.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">4 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="wine">
+        <div class="blog-card">
+          <img src="images/hotel_img_a844292fc4.webp" alt="Rare Wine Cellars">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Wine & Spirits</span>
+              <h4>5 Cellar Vintages Worth Resting For</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Our Head Sommelier unlocks subterranean vaults resting 1,800 rare labels.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">7 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 4 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="well">
+        <div class="blog-card">
+          <img src="images/hotel_img_7c28681b41.webp" alt="Hydrotherapy Spa">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Wellness</span>
+              <h4>Hydrotherapy & Circadian Restoration</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Dr. Aris Thorne explains how saltwater mineral circuits accelerate deep sleep.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">6 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 5 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="arch">
+        <div class="blog-card">
+          <img src="images/hotel_img_8423ff2e1c.webp" alt="Intuitive Service">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Hospitality</span>
+              <h4>The Art of Intuitive Service</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">How personal butlers learn guest preferences without asking a single question.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">5 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 6 -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="gastro">
+        <div class="blog-card">
+          <img src="images/hotel_img_b9ae6e5dbe.webp" alt="Botanical Mixology">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Gastronomy</span>
+              <h4>Botanical Mixology at Aura Rooftop</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Extracting native rosemary, elderflower, and gold leaf for sunset elixirs.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">4 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 7 (NEW) -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="well">
+        <div class="blog-card">
+          <img src="images/hotel_img_54b1195970.webp" alt="Sailing Excursions">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Excursions</span>
+              <h4>Sailing Coastal Coves Aboard Stackly II</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Sunset champagne charters, hidden coral reefs, and private island picnics.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">5 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 8 (NEW) -->
+      <div class="col-lg-4 col-md-6 article-item reveal" data-category="arch">
+        <div class="blog-card">
+          <img src="images/hotel_img_de8c829d63.webp" alt="Coral Marine Nursery">
+          <div class="blog-card-body">
+            <div>
+              <span class="blog-meta">Sustainability</span>
+              <h4>Restoring Coral Reefs in Bayview Cove</h4>
+              <p style="color:var(--ivory-dim);font-size:0.88rem;line-height:1.7;">Our marine biologist team on outplanting 4,500 staghorn coral fragments.</p>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+              <span style="font-size:0.78rem;color:var(--ivory-dim);">6 Min Read</span>
+              <button class="btn btn-outline-ivory py-2 px-3" style="font-size:0.75rem;" onclick="window.location.href='404.html';">Read Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE ARTICLE READER MODAL -->
+<div class="modal fade modal-luxury" id="readModal1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content p-4">
+      <div class="modal-header">
+        <div>
+          <img src="logo_matching_light.webp" alt="Stackly Logo" class="modal-logo-img mb-2">
+          <span class="blog-meta d-block">Architecture & Restraint</span>
+          <h3 class="modal-title">The Art of Slow Living</h3>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <img src="images/hotel_img_3ee7d77613.webp" class="w-100 rounded mb-4" style="height:320px;object-fit:cover;">
+        <p style="color:var(--ivory-dim);line-height:1.9;">Architecture at Stackly was designed around a single acoustic premise: silence is the ultimate luxury. Triple-glazed floor-to-ceiling glass panels isolate guest suites from outside winds, while FSC-certified teak paneling absorbs reverberations within the room.</p>
+        <p style="color:var(--ivory-dim);line-height:1.9;">"When you step inside an Ocean Villa," notes Chief Architect Marco Bellini, "your heart rate drops within three minutes. The harmony between warm HSL lighting, natural stone textures, and absolute stillness creates a sanctuary."</p>
+      </div>
+      <div class="modal-footer border-top border-secondary border-opacity-25 d-flex justify-content-between">
+        <span style="font-size:0.8rem;color:var(--ivory-dim);">Published in The Stackly Journal • 2026 Edition</span>
+        <button class="btn btn-gold py-2 px-4" data-bs-dismiss="modal">Close Story</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">
+          <a href="index.html"><img src="logo_matching_light.webp" alt="Stackly Logo" class="footer-logo-img"></a>
+        </div>
+        <p style="color:var(--ivory-dim);font-size:0.9rem;line-height:1.8;">A quiet luxury hotel on the Bayview promenade — refined rooms, considered service, unforgettable stays.</p>
+        <div class="footer-social mt-4">
+          <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+          <a href="404.html"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Explore</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="404.html">Book a Stay</a></li>
+          <li><a href="404.html">Check Availability</a></li>
+          <li><a href="404.html">Offers & Packages</a></li>
+          <li><a href="404.html">Manage Booking</a></li>
+          <li><a href="404.html">Group Reservations</a></li>
+          <li><a href="404.html">Private Events</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Stay In Touch</h6>
+        <p style="color:var(--ivory-dim);font-size:0.9rem;">Subscribe for seasonal offers and private-suite availability.</p>
+        <div class="d-flex gap-3 mt-3">
+          <input type="email" class="newsletter-input flex-grow-1" placeholder="Your email address" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[cC][oO][mM]" title="Please enter a valid email address ending with .com (e.g. user@example.com)">
+          <button class="btn btn-gold" onclick="var inp=this.previousElementSibling;var e=(inp?inp.value:'').trim();if(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$/i.test(e)){window.location.href='404.html';}else{if(inp){inp.style.borderBottomColor='#ef4444';inp.focus();}}" aria-label="Subscribe to newsletter"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between">
+      <div>© 2026 Stackly Hotels. All rights reserved.</div>
+      <div><a href="404.html" class="me-3">Privacy Policy</a><a href="404.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+window.addEventListener('load', () => {
+  document.getElementById('preloader').style.display = 'none';
+});
+
+// READING PROGRESS BAR ANIMATION
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById('readingProgress').style.width = scrolled + '%';
+});
+
+// REVEALS WITH GSAP
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el, {opacity:0, y:40}, {
+    opacity:1, y:0, duration:0.9, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}
+  });
+});
+
+// ARTICLE CATEGORY FILTER ANIMATION
+function filterArticles(cat, btnElement) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  const target = btnElement || (window.event ? window.event.target : null);
+  if (target && target.classList) {
+    target.classList.add('active');
+  }
+
+  document.querySelectorAll('.article-item').forEach(item => {
+    if (cat === 'all' || item.getAttribute('data-category') === cat) {
+      gsap.to(item, {opacity:1, scale:1, duration:0.4, display:'block'});
+    } else {
+      gsap.to(item, {opacity:0, scale:0.95, duration:0.3, display:'none'});
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('category') || params.get('filter');
+  if (catParam) {
+    const matchedBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b => {
+      const onclickAttr = b.getAttribute('onclick') || '';
+      return onclickAttr.includes("'" + catParam + "'");
+    });
+    filterArticles(catParam, matchedBtn);
+  }
+});
+
+// FULL PAGE MOBILE HAMBURGER BODY SCROLL LOCK
+const navMenu = document.getElementById('navMenu');
+if (navMenu) {
+  navMenu.addEventListener('show.bs.collapse', () => {
+    document.documentElement.classList.add('mobile-menu-open');
+    document.body.classList.add('mobile-menu-open');
+  });
+  navMenu.addEventListener('hide.bs.collapse', () => {
+    document.documentElement.classList.remove('mobile-menu-open');
+    document.body.classList.remove('mobile-menu-open');
+  });
+}
+
+document.getElementById('backToTop').addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+<script>
+function triggerFastLogoPreloader(targetUrl) {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) {
+    window.location.href = targetUrl || 'index.html';
+    return;
+  }
+  const fill = preloader.querySelector('.pl-bar-fill');
+  if (fill) {
+    fill.style.animation = 'none';
+    fill.offsetHeight;
+    fill.style.animation = 'fastGoldSweep 0.45s cubic-bezier(.22,1,.36,1) forwards';
+  }
+  preloader.classList.remove('preloader-hidden');
+  preloader.style.opacity = '1';
+  preloader.style.visibility = 'visible';
+  setTimeout(() => {
+    window.location.href = targetUrl || 'index.html';
+  }, 450);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const logoElements = document.querySelectorAll('.navbar-brand, .brand-logo-img, .topbar-logo, .mobile-menu-logo, .footer-logo-img');
+  logoElements.forEach(el => {
+    el.addEventListener('click', (e) => {
+      const anchor = el.closest('a') || (el.tagName === 'A' ? el : null);
+      if (anchor) {
+        e.preventDefault();
+        const targetUrl = anchor.getAttribute('href') || 'index.html';
+        triggerFastLogoPreloader(targetUrl);
+      }
+    });
+  });
+});
+
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('preloader-hidden');
+    }, 350);
+  }
+});
+</script>
+
+<script>
+function triggerCinematicHeroReveal() {
+  const heroContainer = document.querySelector('.hero, .page-banner');
+  if (heroContainer) {
+    heroContainer.classList.remove('hero-cinematic-active');
+    setTimeout(() => {
+      heroContainer.classList.add('hero-cinematic-active');
+    }, 180);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', triggerCinematicHeroReveal);
+window.addEventListener('load', triggerCinematicHeroReveal);
+</script>
+
+</body>
+</html>
